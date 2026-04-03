@@ -1,0 +1,5 @@
+transformers>=4.51.0
+datasets>=2.19.0
+accelerate>=0.34.0
+peft>=0.12.0
+safetensors>=0.4.3

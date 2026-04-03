@@ -1,0 +1,2568 @@
+[
+  {
+    "user_id": "257701881",
+    "window": {
+      "start": "2026-03-25",
+      "end": "2026-03-31",
+      "deduplicated": true
+    },
+    "summary": {
+      "total_events": 9876,
+      "active_days": 6,
+      "sessions": 19,
+      "events_per_active_day": 1646.0,
+      "avg_session_minutes": 104.47,
+      "top_modules": [
+        [
+          "intraday",
+          3158
+        ],
+        [
+          "news",
+          1992
+        ],
+        [
+          "community",
+          1676
+        ],
+        [
+          "watchlist",
+          1573
+        ],
+        [
+          "trade",
+          528
+        ]
+      ],
+      "top_stocks": [
+        [
+          "000669",
+          763
+        ],
+        [
+          "002323",
+          543
+        ],
+        [
+          "300027",
+          237
+        ],
+        [
+          "300164",
+          182
+        ],
+        [
+          "002218",
+          176
+        ]
+      ]
+    },
+    "labels": {
+      "用户活跃等级": {
+        "label_value": "高活跃",
+        "business_reason": "决定触达频率、触达时机和运营资源优先级。",
+        "assignment_reason": "近7天活跃6天，日均去重事件1646.0次，日均会话3.2次，平均会话时长104.5分钟。",
+        "data_status": "direct",
+        "confidence": 0.783,
+        "evidence": {
+          "active_days": 6,
+          "window_days": 7,
+          "events_per_active_day": 1646.0,
+          "sessions_per_active_day": 3.17,
+          "avg_session_minutes": 104.47
+        }
+      },
+      "盘中关注度": {
+        "label_value": "盘中高活跃",
+        "business_reason": "决定内容和推送的最佳触达时段。",
+        "assignment_reason": "交易时段事件占比93.9%，15点后占比5.1%，夜间占比1.7%。",
+        "data_status": "direct",
+        "confidence": 0.835,
+        "evidence": {
+          "trading_hours_ratio": 0.9392,
+          "after_close_ratio": 0.0509,
+          "night_ratio": 0.0168
+        }
+      },
+      "市场关注强度": {
+        "label_value": "中度看盘",
+        "business_reason": "区分用户更适合简报型内容还是实时异动型内容。",
+        "assignment_reason": "分时/K线相关事件3158次，自选/复盘事件1573次，折算后日均市场关注强度868.9。",
+        "data_status": "direct",
+        "confidence": 0.757,
+        "evidence": {
+          "intraday_count": 3158,
+          "watchlist_count": 1573,
+          "news_count": 1992,
+          "market_attention_per_day": 868.87
+        }
+      },
+      "交易周期偏好": {
+        "label_value": "短线",
+        "business_reason": "决定更适合推热点异动工具，还是推深度研究与基本面内容。",
+        "assignment_reason": "基于显式买卖/委托弱信号347次、持仓/资产相关139次，分时事件占比32.0%，盘后占比5.1%做代理判断，更偏短线。",
+        "data_status": "proxy",
+        "confidence": 0.718,
+        "evidence": {
+          "direct_order_count": 347,
+          "position_count": 36,
+          "asset_count": 103,
+          "intraday_share": 0.3198,
+          "after_close_ratio": 0.0509,
+          "trade_module_ratio": 0.0535,
+          "technical_share": 0.5217
+        }
+      },
+      "交易反应速度": {
+        "label_value": "审慎型",
+        "business_reason": "帮助判断用户是否适合强刺激型触达和更及时的交易辅助。",
+        "assignment_reason": "在4127次推荐/资讯/热点信号中，有612次在1小时内进入交易相关页，跟进率14.8%，中位滞后0.27分钟。",
+        "data_status": "proxy",
+        "confidence": 0.585,
+        "evidence": {
+          "signal_count": 4127,
+          "trade_followup_count": 612,
+          "trade_followup_rate": 0.1483,
+          "median_signal_to_trade_min": 0.267
+        }
+      },
+      "仓位风格": {
+        "label_value": "均衡参与",
+        "business_reason": "影响风险提示强度、工具推荐类型和运营语气。",
+        "assignment_reason": "基于持仓相关36次、资产相关103次、盈亏/成本关注19次和交易页事件占比5.3%做弱代理推断，更接近均衡参与，不代表真实资金使用率。",
+        "data_status": "proxy",
+        "confidence": 0.62,
+        "evidence": {
+          "position_count": 36,
+          "asset_count": 103,
+          "pnl_focus_count": 19,
+          "buy_count": 144,
+          "sell_count": 157,
+          "trade_module_ratio": 0.0535
+        }
+      },
+      "换手风格": {
+        "label_value": "高换手",
+        "business_reason": "决定更适合推机会发现类内容还是组合跟踪类内容。",
+        "assignment_reason": "基于买卖/委托弱信号347次、涉及股票52只、Top1股票关注集中度25.3%做弱代理推断，换手更接近高换手。",
+        "data_status": "proxy",
+        "confidence": 0.683,
+        "evidence": {
+          "direct_order_count": 347,
+          "buy_count": 144,
+          "sell_count": 157,
+          "distinct_stock_count": 52,
+          "distinct_trade_stock_count": 4,
+          "top_stock_concentration": 0.2531
+        }
+      },
+      "盈亏处置风格": {
+        "label_value": "止盈止损",
+        "business_reason": "用于策略教育、风险控制和止盈止损工具推荐。",
+        "assignment_reason": "盈亏/成本关注19次，卖出弱信号157次，买卖两侧都有明显动作，弱代理更接近止盈止损。",
+        "data_status": "proxy",
+        "confidence": 0.523,
+        "evidence": {
+          "buy_count": 144,
+          "sell_count": 157,
+          "position_count": 36,
+          "pnl_focus_count": 19,
+          "loss_averaging_count": 0
+        }
+      },
+      "决策依据偏好": {
+        "label_value": "技术面驱动",
+        "business_reason": "决定首页内容流结构、推荐位排序和 Push 话术。",
+        "assignment_reason": "技术面相关5506次，资讯事件2290次，热点题材2754次，基本面3次。",
+        "data_status": "direct",
+        "confidence": 0.71,
+        "evidence": {
+          "decision_counts": {
+            "news": 2290,
+            "hotspot": 2754,
+            "technical": 5506,
+            "fundamental": 3
+          },
+          "content_total": 10553,
+          "top_share": 0.5217
+        }
+      },
+      "热点参与倾向": {
+        "label_value": "中",
+        "business_reason": "决定是否优先推热点榜、涨停复盘和事件驱动内容。",
+        "assignment_reason": "热点/题材/社区相关内容占内容消费的26.1%，社区模块事件1676次，首页推荐模块事件523次。",
+        "data_status": "direct",
+        "confidence": 0.733,
+        "evidence": {
+          "hotspot_ratio": 0.261,
+          "community_count": 1676,
+          "home_count": 523
+        }
+      },
+      "推荐触发敏感度": {
+        "label_value": "推荐辅助型",
+        "business_reason": "决定资源位更该给工具入口还是直接机会卡片。",
+        "assignment_reason": "推荐入口事件967次，自主研究入口事件6634次，推荐入口占比12.7%，推荐后进入交易相关页的跟进率12.7%。",
+        "data_status": "proxy",
+        "confidence": 0.653,
+        "evidence": {
+          "recommend_surface_count": 967,
+          "self_research_count": 6634,
+          "recommendation_ratio": 0.1272,
+          "recommend_to_trade_rate": 0.1268
+        }
+      },
+      "风险行为倾向": {
+        "label_value": "平衡",
+        "business_reason": "决定运营语气、内容风险级别和转化策略。",
+        "assignment_reason": "该标签是基于高波动板块关注占比、盘中盯盘强度、热点参与度和信号后交易跟进率做的弱代理推断，其中成长/高波动股票关注占比16.6%，热点内容占比26.1%。",
+        "data_status": "proxy",
+        "confidence": 0.589,
+        "evidence": {
+          "growth_board_ratio": 0.1658,
+          "hotspot_ratio": 0.261,
+          "trade_followup_rate": 0.1483,
+          "intraday_share": 0.3198
+        }
+      },
+      "内容深度偏好": {
+        "label_value": "摘要型",
+        "business_reason": "决定推快讯摘要还是长文解读。",
+        "assignment_reason": "深度阅读代理分数0.25，其中停留/时长类事件588次，详情/F10/评论等深度行为1141次，展示类事件6407次。",
+        "data_status": "proxy",
+        "confidence": 0.673,
+        "evidence": {
+          "content_depth_score": 0.2515,
+          "stay_like": 588,
+          "deep_like": 1141,
+          "show_like": 6407
+        }
+      },
+      "内容主题偏好": {
+        "label_value": "个股",
+        "business_reason": "决定资讯内容在个股、板块、复盘等主题上的分配。",
+        "assignment_reason": "主题事件中，个股相关6429次，第二高主题策略相关1000次。",
+        "data_status": "direct",
+        "confidence": 0.8,
+        "evidence": {
+          "theme_counts": {
+            "板块": 85,
+            "个股": 6429,
+            "策略": 1000,
+            "复盘": 279,
+            "公告": 147,
+            "宏观": 6,
+            "财报": 3
+          },
+          "top_theme_share": 0.8088
+        }
+      },
+      "内容形式偏好": {
+        "label_value": "图文型",
+        "business_reason": "决定优先推图文、视频、直播还是音频类素材。",
+        "assignment_reason": "图文相关内容事件3065次，视频0次，直播0次，音频0次。",
+        "data_status": "direct",
+        "confidence": 0.8,
+        "evidence": {
+          "format_counts": {
+            "图文型": 3065
+          }
+        }
+      },
+      "信息时效偏好": {
+        "label_value": "实时型",
+        "business_reason": "决定更适合实时推送、日内汇总还是盘后复盘。",
+        "assignment_reason": "分时/K线事件占比32.0%，15点后访问占比5.1%，复盘相关事件279次，基本面相关模块3次。",
+        "data_status": "direct",
+        "confidence": 0.657,
+        "evidence": {
+          "intraday_share": 0.3198,
+          "after_close_ratio": 0.0509,
+          "review_event_count": 279,
+          "fundamental_count": 3
+        }
+      }
+    }
+  },
+  {
+    "user_id": "339183616",
+    "window": {
+      "start": "2026-03-25",
+      "end": "2026-03-31",
+      "deduplicated": true
+    },
+    "summary": {
+      "total_events": 9834,
+      "active_days": 7,
+      "sessions": 24,
+      "events_per_active_day": 1404.86,
+      "avg_session_minutes": 62.0,
+      "top_modules": [
+        [
+          "intraday",
+          3409
+        ],
+        [
+          "news",
+          1979
+        ],
+        [
+          "watchlist",
+          1732
+        ],
+        [
+          "trade",
+          1320
+        ],
+        [
+          "community",
+          558
+        ]
+      ],
+      "top_stocks": [
+        [
+          "002471",
+          742
+        ],
+        [
+          "002506",
+          494
+        ],
+        [
+          "920028",
+          454
+        ],
+        [
+          "002165",
+          269
+        ],
+        [
+          "002354",
+          137
+        ]
+      ]
+    },
+    "labels": {
+      "用户活跃等级": {
+        "label_value": "高活跃",
+        "business_reason": "决定触达频率、触达时机和运营资源优先级。",
+        "assignment_reason": "近7天活跃7天，日均去重事件1404.9次，日均会话3.4次，平均会话时长62.0分钟。",
+        "data_status": "direct",
+        "confidence": 0.794,
+        "evidence": {
+          "active_days": 7,
+          "window_days": 7,
+          "events_per_active_day": 1404.86,
+          "sessions_per_active_day": 3.43,
+          "avg_session_minutes": 62.0
+        }
+      },
+      "盘中关注度": {
+        "label_value": "盘中高活跃",
+        "business_reason": "决定内容和推送的最佳触达时段。",
+        "assignment_reason": "交易时段事件占比90.3%，15点后占比5.6%，夜间占比5.0%。",
+        "data_status": "direct",
+        "confidence": 0.826,
+        "evidence": {
+          "trading_hours_ratio": 0.903,
+          "after_close_ratio": 0.0561,
+          "night_ratio": 0.05
+        }
+      },
+      "市场关注强度": {
+        "label_value": "中度看盘",
+        "business_reason": "区分用户更适合简报型内容还是实时异动型内容。",
+        "assignment_reason": "分时/K线相关事件3409次，自选/复盘事件1732次，折算后日均市场关注强度798.0。",
+        "data_status": "direct",
+        "confidence": 0.743,
+        "evidence": {
+          "intraday_count": 3409,
+          "watchlist_count": 1732,
+          "news_count": 1979,
+          "market_attention_per_day": 798.03
+        }
+      },
+      "交易周期偏好": {
+        "label_value": "短线",
+        "business_reason": "决定更适合推热点异动工具，还是推深度研究与基本面内容。",
+        "assignment_reason": "基于显式买卖/委托弱信号235次、持仓/资产相关1062次，分时事件占比34.7%，盘后占比5.6%做代理判断，更偏短线。",
+        "data_status": "proxy",
+        "confidence": 0.722,
+        "evidence": {
+          "direct_order_count": 235,
+          "position_count": 530,
+          "asset_count": 532,
+          "intraday_share": 0.3467,
+          "after_close_ratio": 0.0561,
+          "trade_module_ratio": 0.1342,
+          "technical_share": 0.604
+        }
+      },
+      "交易反应速度": {
+        "label_value": "冲动决策型",
+        "business_reason": "帮助判断用户是否适合强刺激型触达和更及时的交易辅助。",
+        "assignment_reason": "在2938次推荐/资讯/热点信号中，有2228次在1小时内进入交易相关页，跟进率75.8%，中位滞后0.68分钟。",
+        "data_status": "proxy",
+        "confidence": 0.695,
+        "evidence": {
+          "signal_count": 2938,
+          "trade_followup_count": 2228,
+          "trade_followup_rate": 0.7583,
+          "median_signal_to_trade_min": 0.683
+        }
+      },
+      "仓位风格": {
+        "label_value": "重仓参与",
+        "business_reason": "影响风险提示强度、工具推荐类型和运营语气。",
+        "assignment_reason": "基于持仓相关530次、资产相关532次、盈亏/成本关注1次和交易页事件占比13.4%做弱代理推断，更接近重仓参与，不代表真实资金使用率。",
+        "data_status": "proxy",
+        "confidence": 0.687,
+        "evidence": {
+          "position_count": 530,
+          "asset_count": 532,
+          "pnl_focus_count": 1,
+          "buy_count": 89,
+          "sell_count": 90,
+          "trade_module_ratio": 0.1342
+        }
+      },
+      "换手风格": {
+        "label_value": "高换手",
+        "business_reason": "决定更适合推机会发现类内容还是组合跟踪类内容。",
+        "assignment_reason": "基于买卖/委托弱信号235次、涉及股票75只、Top1股票关注集中度22.5%做弱代理推断，换手更接近高换手。",
+        "data_status": "proxy",
+        "confidence": 0.703,
+        "evidence": {
+          "direct_order_count": 235,
+          "buy_count": 89,
+          "sell_count": 90,
+          "distinct_stock_count": 75,
+          "distinct_trade_stock_count": 8,
+          "top_stock_concentration": 0.2249
+        }
+      },
+      "盈亏处置风格": {
+        "label_value": "数据不足以判断",
+        "business_reason": "用于策略教育、风险控制和止盈止损工具推荐。",
+        "assignment_reason": "当前仍缺少足够的盈亏结果和卖出后反馈链路，只能看到零散的交易弱信号，无法稳定区分止盈止损、抗亏补仓或持仓观察。",
+        "data_status": "insufficient",
+        "confidence": 0.2,
+        "evidence": {
+          "buy_count": 89,
+          "sell_count": 90,
+          "position_count": 530,
+          "pnl_focus_count": 1,
+          "loss_averaging_count": 0
+        }
+      },
+      "决策依据偏好": {
+        "label_value": "技术面驱动",
+        "business_reason": "决定首页内容流结构、推荐位排序和 Push 话术。",
+        "assignment_reason": "技术面相关4302次，资讯事件2201次，热点题材619次，基本面0次。",
+        "data_status": "direct",
+        "confidence": 0.728,
+        "evidence": {
+          "decision_counts": {
+            "hotspot": 619,
+            "news": 2201,
+            "technical": 4302
+          },
+          "content_total": 7122,
+          "top_share": 0.604
+        }
+      },
+      "热点参与倾向": {
+        "label_value": "低",
+        "business_reason": "决定是否优先推热点榜、涨停复盘和事件驱动内容。",
+        "assignment_reason": "热点/题材/社区相关内容占内容消费的8.7%，社区模块事件558次，首页推荐模块事件399次。",
+        "data_status": "direct",
+        "confidence": 0.58,
+        "evidence": {
+          "hotspot_ratio": 0.0869,
+          "community_count": 558,
+          "home_count": 399
+        }
+      },
+      "推荐触发敏感度": {
+        "label_value": "推荐辅助型",
+        "business_reason": "决定资源位更该给工具入口还是直接机会卡片。",
+        "assignment_reason": "推荐入口事件479次，自主研究入口事件7957次，推荐入口占比5.7%，推荐后进入交易相关页的跟进率81.8%。",
+        "data_status": "proxy",
+        "confidence": 0.723,
+        "evidence": {
+          "recommend_surface_count": 479,
+          "self_research_count": 7957,
+          "recommendation_ratio": 0.0568,
+          "recommend_to_trade_rate": 0.8182
+        }
+      },
+      "风险行为倾向": {
+        "label_value": "平衡",
+        "business_reason": "决定运营语气、内容风险级别和转化策略。",
+        "assignment_reason": "该标签是基于高波动板块关注占比、盘中盯盘强度、热点参与度和信号后交易跟进率做的弱代理推断，其中成长/高波动股票关注占比32.0%，热点内容占比8.7%。",
+        "data_status": "proxy",
+        "confidence": 0.614,
+        "evidence": {
+          "growth_board_ratio": 0.3201,
+          "hotspot_ratio": 0.0869,
+          "trade_followup_rate": 0.7583,
+          "intraday_share": 0.3467
+        }
+      },
+      "内容深度偏好": {
+        "label_value": "摘要型",
+        "business_reason": "决定推快讯摘要还是长文解读。",
+        "assignment_reason": "深度阅读代理分数0.39，其中停留/时长类事件39次，详情/F10/评论等深度行为427次，展示类事件3465次。",
+        "data_status": "proxy",
+        "confidence": 0.736,
+        "evidence": {
+          "content_depth_score": 0.3913,
+          "stay_like": 39,
+          "deep_like": 427,
+          "show_like": 3465
+        }
+      },
+      "内容主题偏好": {
+        "label_value": "个股",
+        "business_reason": "决定资讯内容在个股、板块、复盘等主题上的分配。",
+        "assignment_reason": "主题事件中，个股相关7749次，第二高主题策略相关3646次。",
+        "data_status": "direct",
+        "confidence": 0.8,
+        "evidence": {
+          "theme_counts": {
+            "个股": 7749,
+            "策略": 3646,
+            "复盘": 1368,
+            "公告": 105,
+            "宏观": 105,
+            "板块": 146
+          },
+          "top_theme_share": 0.5907
+        }
+      },
+      "内容形式偏好": {
+        "label_value": "图文型",
+        "business_reason": "决定优先推图文、视频、直播还是音频类素材。",
+        "assignment_reason": "图文相关内容事件2420次，视频14次，直播2次，音频0次。",
+        "data_status": "direct",
+        "confidence": 0.8,
+        "evidence": {
+          "format_counts": {
+            "图文型": 2420,
+            "视频型": 14,
+            "直播型": 2
+          }
+        }
+      },
+      "信息时效偏好": {
+        "label_value": "实时型",
+        "business_reason": "决定更适合实时推送、日内汇总还是盘后复盘。",
+        "assignment_reason": "分时/K线事件占比34.7%，15点后访问占比5.6%，复盘相关事件1368次，基本面相关模块0次。",
+        "data_status": "direct",
+        "confidence": 0.663,
+        "evidence": {
+          "intraday_share": 0.3467,
+          "after_close_ratio": 0.0561,
+          "review_event_count": 1368,
+          "fundamental_count": 0
+        }
+      }
+    }
+  },
+  {
+    "user_id": "452994304",
+    "window": {
+      "start": "2026-03-25",
+      "end": "2026-03-31",
+      "deduplicated": true
+    },
+    "summary": {
+      "total_events": 3611,
+      "active_days": 5,
+      "sessions": 10,
+      "events_per_active_day": 722.2,
+      "avg_session_minutes": 7.08,
+      "top_modules": [
+        [
+          "intraday",
+          2061
+        ],
+        [
+          "home",
+          495
+        ],
+        [
+          "watchlist",
+          468
+        ],
+        [
+          "ai",
+          170
+        ],
+        [
+          "other",
+          125
+        ]
+      ],
+      "top_stocks": [
+        [
+          "000973",
+          126
+        ],
+        [
+          "600396",
+          108
+        ],
+        [
+          "002506",
+          80
+        ],
+        [
+          "603601",
+          77
+        ],
+        [
+          "600527",
+          63
+        ]
+      ]
+    },
+    "labels": {
+      "用户活跃等级": {
+        "label_value": "低活跃",
+        "business_reason": "决定触达频率、触达时机和运营资源优先级。",
+        "assignment_reason": "近7天活跃5天，日均去重事件722.2次，日均会话2.0次，平均会话时长7.1分钟。",
+        "data_status": "direct",
+        "confidence": 0.619,
+        "evidence": {
+          "active_days": 5,
+          "window_days": 7,
+          "events_per_active_day": 722.2,
+          "sessions_per_active_day": 2.0,
+          "avg_session_minutes": 7.08
+        }
+      },
+      "盘中关注度": {
+        "label_value": "盘中高活跃",
+        "business_reason": "决定内容和推送的最佳触达时段。",
+        "assignment_reason": "交易时段事件占比77.4%，15点后占比16.1%，夜间占比6.5%。",
+        "data_status": "direct",
+        "confidence": 0.794,
+        "evidence": {
+          "trading_hours_ratio": 0.774,
+          "after_close_ratio": 0.1609,
+          "night_ratio": 0.0651
+        }
+      },
+      "市场关注强度": {
+        "label_value": "中度看盘",
+        "business_reason": "区分用户更适合简报型内容还是实时异动型内容。",
+        "assignment_reason": "分时/K线相关事件2061次，自选/复盘事件468次，折算后日均市场关注强度495.2。",
+        "data_status": "direct",
+        "confidence": 0.683,
+        "evidence": {
+          "intraday_count": 2061,
+          "watchlist_count": 468,
+          "news_count": 102,
+          "market_attention_per_day": 495.24
+        }
+      },
+      "交易周期偏好": {
+        "label_value": "波段",
+        "business_reason": "决定更适合推热点异动工具，还是推深度研究与基本面内容。",
+        "assignment_reason": "基于显式买卖/委托弱信号18次、持仓/资产相关56次，分时事件占比57.1%，盘后占比16.1%做代理判断，更偏波段。",
+        "data_status": "proxy",
+        "confidence": 0.701,
+        "evidence": {
+          "direct_order_count": 18,
+          "position_count": 28,
+          "asset_count": 28,
+          "intraday_share": 0.5708,
+          "after_close_ratio": 0.1609,
+          "trade_module_ratio": 0.0227,
+          "technical_share": 0.7505
+        }
+      },
+      "交易反应速度": {
+        "label_value": "审慎型",
+        "business_reason": "帮助判断用户是否适合强刺激型触达和更及时的交易辅助。",
+        "assignment_reason": "在690次推荐/资讯/热点信号中，有53次在1小时内进入交易相关页，跟进率7.7%，中位滞后0.13分钟。",
+        "data_status": "proxy",
+        "confidence": 0.582,
+        "evidence": {
+          "signal_count": 690,
+          "trade_followup_count": 53,
+          "trade_followup_rate": 0.0768,
+          "median_signal_to_trade_min": 0.133
+        }
+      },
+      "仓位风格": {
+        "label_value": "轻仓试探",
+        "business_reason": "影响风险提示强度、工具推荐类型和运营语气。",
+        "assignment_reason": "基于持仓相关28次、资产相关28次、盈亏/成本关注3次和交易页事件占比2.3%做弱代理推断，更接近轻仓试探，不代表真实资金使用率。",
+        "data_status": "proxy",
+        "confidence": 0.533,
+        "evidence": {
+          "position_count": 28,
+          "asset_count": 28,
+          "pnl_focus_count": 3,
+          "buy_count": 10,
+          "sell_count": 7,
+          "trade_module_ratio": 0.0227
+        }
+      },
+      "换手风格": {
+        "label_value": "中换手",
+        "business_reason": "决定更适合推机会发现类内容还是组合跟踪类内容。",
+        "assignment_reason": "基于买卖/委托弱信号18次、涉及股票56只、Top1股票关注集中度11.9%做弱代理推断，换手更接近中换手。",
+        "data_status": "proxy",
+        "confidence": 0.561,
+        "evidence": {
+          "direct_order_count": 18,
+          "buy_count": 10,
+          "sell_count": 7,
+          "distinct_stock_count": 56,
+          "distinct_trade_stock_count": 4,
+          "top_stock_concentration": 0.1185
+        }
+      },
+      "盈亏处置风格": {
+        "label_value": "持仓观察",
+        "business_reason": "用于策略教育、风险控制和止盈止损工具推荐。",
+        "assignment_reason": "盈亏/成本关注3次，持仓查看28次，但买卖动作仅17次，更多表现为持仓观察。",
+        "data_status": "proxy",
+        "confidence": 0.47,
+        "evidence": {
+          "buy_count": 10,
+          "sell_count": 7,
+          "position_count": 28,
+          "pnl_focus_count": 3,
+          "loss_averaging_count": 0
+        }
+      },
+      "决策依据偏好": {
+        "label_value": "技术面驱动",
+        "business_reason": "决定首页内容流结构、推荐位排序和 Push 话术。",
+        "assignment_reason": "技术面相关2067次，资讯事件133次，热点题材553次，基本面1次。",
+        "data_status": "direct",
+        "confidence": 0.84,
+        "evidence": {
+          "decision_counts": {
+            "hotspot": 553,
+            "news": 133,
+            "technical": 2067,
+            "fundamental": 1
+          },
+          "content_total": 2754,
+          "top_share": 0.7505
+        }
+      },
+      "热点参与倾向": {
+        "label_value": "中",
+        "business_reason": "决定是否优先推热点榜、涨停复盘和事件驱动内容。",
+        "assignment_reason": "热点/题材/社区相关内容占内容消费的20.1%，社区模块事件94次，首页推荐模块事件495次。",
+        "data_status": "direct",
+        "confidence": 0.68,
+        "evidence": {
+          "hotspot_ratio": 0.2008,
+          "community_count": 94,
+          "home_count": 495
+        }
+      },
+      "推荐触发敏感度": {
+        "label_value": "推荐辅助型",
+        "business_reason": "决定资源位更该给工具入口还是直接机会卡片。",
+        "assignment_reason": "推荐入口事件498次，自主研究入口事件2430次，推荐入口占比17.0%，推荐后进入交易相关页的跟进率3.4%。",
+        "data_status": "proxy",
+        "confidence": 0.61,
+        "evidence": {
+          "recommend_surface_count": 498,
+          "self_research_count": 2430,
+          "recommendation_ratio": 0.1701,
+          "recommend_to_trade_rate": 0.0341
+        }
+      },
+      "风险行为倾向": {
+        "label_value": "平衡",
+        "business_reason": "决定运营语气、内容风险级别和转化策略。",
+        "assignment_reason": "该标签是基于高波动板块关注占比、盘中盯盘强度、热点参与度和信号后交易跟进率做的弱代理推断，其中成长/高波动股票关注占比8.5%，热点内容占比20.1%。",
+        "data_status": "proxy",
+        "confidence": 0.613,
+        "evidence": {
+          "growth_board_ratio": 0.0847,
+          "hotspot_ratio": 0.2008,
+          "trade_followup_rate": 0.0768,
+          "intraday_share": 0.5708
+        }
+      },
+      "内容深度偏好": {
+        "label_value": "快读型",
+        "business_reason": "决定推快讯摘要还是长文解读。",
+        "assignment_reason": "深度阅读代理分数0.22，其中停留/时长类事件78次，详情/F10/评论等深度行为404次，展示类事件1761次。",
+        "data_status": "proxy",
+        "confidence": 0.658,
+        "evidence": {
+          "content_depth_score": 0.2188,
+          "stay_like": 78,
+          "deep_like": 404,
+          "show_like": 1761
+        }
+      },
+      "内容主题偏好": {
+        "label_value": "个股",
+        "business_reason": "决定资讯内容在个股、板块、复盘等主题上的分配。",
+        "assignment_reason": "主题事件中，个股相关2501次，第二高主题策略相关603次。",
+        "data_status": "direct",
+        "confidence": 0.8,
+        "evidence": {
+          "theme_counts": {
+            "个股": 2501,
+            "策略": 603,
+            "板块": 146,
+            "复盘": 98,
+            "宏观": 48,
+            "公告": 132,
+            "财报": 1
+          },
+          "top_theme_share": 0.7087
+        }
+      },
+      "内容形式偏好": {
+        "label_value": "图文型",
+        "business_reason": "决定优先推图文、视频、直播还是音频类素材。",
+        "assignment_reason": "图文相关内容事件184次，视频4次，直播0次，音频0次。",
+        "data_status": "direct",
+        "confidence": 0.8,
+        "evidence": {
+          "format_counts": {
+            "图文型": 184,
+            "视频型": 4
+          }
+        }
+      },
+      "信息时效偏好": {
+        "label_value": "日内汇总型",
+        "business_reason": "决定更适合实时推送、日内汇总还是盘后复盘。",
+        "assignment_reason": "分时/K线事件占比57.1%，15点后访问占比16.1%，复盘相关事件98次，基本面相关模块1次。",
+        "data_status": "direct",
+        "confidence": 0.717,
+        "evidence": {
+          "intraday_share": 0.5708,
+          "after_close_ratio": 0.1609,
+          "review_event_count": 98,
+          "fundamental_count": 1
+        }
+      }
+    }
+  },
+  {
+    "user_id": "498594335",
+    "window": {
+      "start": "2026-03-25",
+      "end": "2026-03-31",
+      "deduplicated": true
+    },
+    "summary": {
+      "total_events": 12604,
+      "active_days": 7,
+      "sessions": 45,
+      "events_per_active_day": 1800.57,
+      "avg_session_minutes": 51.51,
+      "top_modules": [
+        [
+          "community",
+          3228
+        ],
+        [
+          "intraday",
+          2573
+        ],
+        [
+          "watchlist",
+          1925
+        ],
+        [
+          "trade",
+          1727
+        ],
+        [
+          "home",
+          1167
+        ]
+      ],
+      "top_stocks": [
+        [
+          "600988",
+          357
+        ],
+        [
+          "603626",
+          334
+        ],
+        [
+          "600703",
+          309
+        ],
+        [
+          "301611",
+          284
+        ],
+        [
+          "000592",
+          246
+        ]
+      ]
+    },
+    "labels": {
+      "用户活跃等级": {
+        "label_value": "超高活跃",
+        "business_reason": "决定触达频率、触达时机和运营资源优先级。",
+        "assignment_reason": "近7天活跃7天，日均去重事件1800.6次，日均会话6.4次，平均会话时长51.5分钟。",
+        "data_status": "direct",
+        "confidence": 0.847,
+        "evidence": {
+          "active_days": 7,
+          "window_days": 7,
+          "events_per_active_day": 1800.57,
+          "sessions_per_active_day": 6.43,
+          "avg_session_minutes": 51.51
+        }
+      },
+      "盘中关注度": {
+        "label_value": "盘中高活跃",
+        "business_reason": "决定内容和推送的最佳触达时段。",
+        "assignment_reason": "交易时段事件占比86.5%，15点后占比11.4%，夜间占比3.2%。",
+        "data_status": "direct",
+        "confidence": 0.816,
+        "evidence": {
+          "trading_hours_ratio": 0.865,
+          "after_close_ratio": 0.1139,
+          "night_ratio": 0.0316
+        }
+      },
+      "市场关注强度": {
+        "label_value": "中度看盘",
+        "business_reason": "区分用户更适合简报型内容还是实时异动型内容。",
+        "assignment_reason": "分时/K线相关事件2573次，自选/复盘事件1925次，折算后日均市场关注强度612.5。",
+        "data_status": "direct",
+        "confidence": 0.707,
+        "evidence": {
+          "intraday_count": 2573,
+          "watchlist_count": 1925,
+          "news_count": 437,
+          "market_attention_per_day": 612.54
+        }
+      },
+      "交易周期偏好": {
+        "label_value": "波段",
+        "business_reason": "决定更适合推热点异动工具，还是推深度研究与基本面内容。",
+        "assignment_reason": "基于显式买卖/委托弱信号210次、持仓/资产相关1429次，分时事件占比20.4%，盘后占比11.4%做代理判断，更偏波段。",
+        "data_status": "proxy",
+        "confidence": 0.697,
+        "evidence": {
+          "direct_order_count": 210,
+          "position_count": 1210,
+          "asset_count": 219,
+          "intraday_share": 0.2041,
+          "after_close_ratio": 0.1139,
+          "trade_module_ratio": 0.137,
+          "technical_share": 0.4599
+        }
+      },
+      "交易反应速度": {
+        "label_value": "冲动决策型",
+        "business_reason": "帮助判断用户是否适合强刺激型触达和更及时的交易辅助。",
+        "assignment_reason": "在4834次推荐/资讯/热点信号中，有3558次在1小时内进入交易相关页，跟进率73.6%，中位滞后0.10分钟。",
+        "data_status": "proxy",
+        "confidence": 0.755,
+        "evidence": {
+          "signal_count": 4834,
+          "trade_followup_count": 3558,
+          "trade_followup_rate": 0.736,
+          "median_signal_to_trade_min": 0.1
+        }
+      },
+      "仓位风格": {
+        "label_value": "重仓参与",
+        "business_reason": "影响风险提示强度、工具推荐类型和运营语气。",
+        "assignment_reason": "基于持仓相关1210次、资产相关219次、盈亏/成本关注151次和交易页事件占比13.7%做弱代理推断，更接近重仓参与，不代表真实资金使用率。",
+        "data_status": "proxy",
+        "confidence": 0.687,
+        "evidence": {
+          "position_count": 1210,
+          "asset_count": 219,
+          "pnl_focus_count": 151,
+          "buy_count": 112,
+          "sell_count": 54,
+          "trade_module_ratio": 0.137
+        }
+      },
+      "换手风格": {
+        "label_value": "高换手",
+        "business_reason": "决定更适合推机会发现类内容还是组合跟踪类内容。",
+        "assignment_reason": "基于买卖/委托弱信号210次、涉及股票59只、Top1股票关注集中度9.5%做弱代理推断，换手更接近高换手。",
+        "data_status": "proxy",
+        "confidence": 0.689,
+        "evidence": {
+          "direct_order_count": 210,
+          "buy_count": 112,
+          "sell_count": 54,
+          "distinct_stock_count": 59,
+          "distinct_trade_stock_count": 16,
+          "top_stock_concentration": 0.0947
+        }
+      },
+      "盈亏处置风格": {
+        "label_value": "抗亏补仓",
+        "business_reason": "用于策略教育、风险控制和止盈止损工具推荐。",
+        "assignment_reason": "盈亏/成本关注151次，且买入弱信号112次明显高于卖出54次，弱代理更接近抗亏补仓。",
+        "data_status": "proxy",
+        "confidence": 0.66,
+        "evidence": {
+          "buy_count": 112,
+          "sell_count": 54,
+          "position_count": 1210,
+          "pnl_focus_count": 151,
+          "loss_averaging_count": 0
+        }
+      },
+      "决策依据偏好": {
+        "label_value": "技术面驱动",
+        "business_reason": "决定首页内容流结构、推荐位排序和 Push 话术。",
+        "assignment_reason": "技术面相关4151次，资讯事件1535次，热点题材3334次，基本面6次。",
+        "data_status": "direct",
+        "confidence": 0.625,
+        "evidence": {
+          "decision_counts": {
+            "news": 1535,
+            "technical": 4151,
+            "hotspot": 3334,
+            "fundamental": 6
+          },
+          "content_total": 9026,
+          "top_share": 0.4599
+        }
+      },
+      "热点参与倾向": {
+        "label_value": "高",
+        "business_reason": "决定是否优先推热点榜、涨停复盘和事件驱动内容。",
+        "assignment_reason": "热点/题材/社区相关内容占内容消费的36.9%，社区模块事件3228次，首页推荐模块事件1167次。",
+        "data_status": "direct",
+        "confidence": 0.829,
+        "evidence": {
+          "hotspot_ratio": 0.3694,
+          "community_count": 3228,
+          "home_count": 1167
+        }
+      },
+      "推荐触发敏感度": {
+        "label_value": "推荐辅助型",
+        "business_reason": "决定资源位更该给工具入口还是直接机会卡片。",
+        "assignment_reason": "推荐入口事件1669次，自主研究入口事件6332次，推荐入口占比20.9%，推荐后进入交易相关页的跟进率75.5%。",
+        "data_status": "proxy",
+        "confidence": 0.589,
+        "evidence": {
+          "recommend_surface_count": 1669,
+          "self_research_count": 6332,
+          "recommendation_ratio": 0.2086,
+          "recommend_to_trade_rate": 0.7555
+        }
+      },
+      "风险行为倾向": {
+        "label_value": "激进",
+        "business_reason": "决定运营语气、内容风险级别和转化策略。",
+        "assignment_reason": "该标签是基于高波动板块关注占比、盘中盯盘强度、热点参与度和信号后交易跟进率做的弱代理推断，其中成长/高波动股票关注占比21.0%，热点内容占比36.9%。",
+        "data_status": "proxy",
+        "confidence": 0.633,
+        "evidence": {
+          "growth_board_ratio": 0.2098,
+          "hotspot_ratio": 0.3694,
+          "trade_followup_rate": 0.736,
+          "intraday_share": 0.2041
+        }
+      },
+      "内容深度偏好": {
+        "label_value": "摘要型",
+        "business_reason": "决定推快讯摘要还是长文解读。",
+        "assignment_reason": "深度阅读代理分数0.28，其中停留/时长类事件698次，详情/F10/评论等深度行为1534次，展示类事件6746次。",
+        "data_status": "proxy",
+        "confidence": 0.684,
+        "evidence": {
+          "content_depth_score": 0.2765,
+          "stay_like": 698,
+          "deep_like": 1534,
+          "show_like": 6746
+        }
+      },
+      "内容主题偏好": {
+        "label_value": "个股",
+        "business_reason": "决定资讯内容在个股、板块、复盘等主题上的分配。",
+        "assignment_reason": "主题事件中，个股相关5680次，第二高主题策略相关1230次。",
+        "data_status": "direct",
+        "confidence": 0.8,
+        "evidence": {
+          "theme_counts": {
+            "个股": 5680,
+            "策略": 1230,
+            "复盘": 381,
+            "宏观": 165,
+            "公告": 84,
+            "板块": 120,
+            "财报": 6
+          },
+          "top_theme_share": 0.7409
+        }
+      },
+      "内容形式偏好": {
+        "label_value": "图文型",
+        "business_reason": "决定优先推图文、视频、直播还是音频类素材。",
+        "assignment_reason": "图文相关内容事件3063次，视频0次，直播0次，音频0次。",
+        "data_status": "direct",
+        "confidence": 0.8,
+        "evidence": {
+          "format_counts": {
+            "图文型": 3063
+          }
+        }
+      },
+      "信息时效偏好": {
+        "label_value": "日内汇总型",
+        "business_reason": "决定更适合实时推送、日内汇总还是盘后复盘。",
+        "assignment_reason": "分时/K线事件占比20.4%，15点后访问占比11.4%，复盘相关事件381次，基本面相关模块6次。",
+        "data_status": "direct",
+        "confidence": 0.629,
+        "evidence": {
+          "intraday_share": 0.2041,
+          "after_close_ratio": 0.1139,
+          "review_event_count": 381,
+          "fundamental_count": 6
+        }
+      }
+    }
+  },
+  {
+    "user_id": "543536628",
+    "window": {
+      "start": "2026-03-25",
+      "end": "2026-03-31",
+      "deduplicated": true
+    },
+    "summary": {
+      "total_events": 2175,
+      "active_days": 6,
+      "sessions": 32,
+      "events_per_active_day": 362.5,
+      "avg_session_minutes": 16.94,
+      "top_modules": [
+        [
+          "trade",
+          990
+        ],
+        [
+          "intraday",
+          461
+        ],
+        [
+          "home",
+          290
+        ],
+        [
+          "news",
+          175
+        ],
+        [
+          "other",
+          133
+        ]
+      ],
+      "top_stocks": [
+        [
+          "300342",
+          121
+        ],
+        [
+          "002131",
+          64
+        ],
+        [
+          "002657",
+          45
+        ],
+        [
+          "600376",
+          27
+        ],
+        [
+          "301348",
+          12
+        ]
+      ]
+    },
+    "labels": {
+      "用户活跃等级": {
+        "label_value": "中活跃",
+        "business_reason": "决定触达频率、触达时机和运营资源优先级。",
+        "assignment_reason": "近7天活跃6天，日均去重事件362.5次，日均会话5.3次，平均会话时长16.9分钟。",
+        "data_status": "direct",
+        "confidence": 0.698,
+        "evidence": {
+          "active_days": 6,
+          "window_days": 7,
+          "events_per_active_day": 362.5,
+          "sessions_per_active_day": 5.33,
+          "avg_session_minutes": 16.94
+        }
+      },
+      "盘中关注度": {
+        "label_value": "盘中高活跃",
+        "business_reason": "决定内容和推送的最佳触达时段。",
+        "assignment_reason": "交易时段事件占比91.7%，15点后占比4.7%，夜间占比2.8%。",
+        "data_status": "direct",
+        "confidence": 0.829,
+        "evidence": {
+          "trading_hours_ratio": 0.9168,
+          "after_close_ratio": 0.0469,
+          "night_ratio": 0.0276
+        }
+      },
+      "市场关注强度": {
+        "label_value": "轻度看盘",
+        "business_reason": "区分用户更适合简报型内容还是实时异动型内容。",
+        "assignment_reason": "分时/K线相关事件461次，自选/复盘事件121次，折算后日均市场关注强度104.6。",
+        "data_status": "direct",
+        "confidence": 0.606,
+        "evidence": {
+          "intraday_count": 461,
+          "watchlist_count": 121,
+          "news_count": 175,
+          "market_attention_per_day": 104.63
+        }
+      },
+      "交易周期偏好": {
+        "label_value": "短线",
+        "business_reason": "决定更适合推热点异动工具，还是推深度研究与基本面内容。",
+        "assignment_reason": "基于显式买卖/委托弱信号484次、持仓/资产相关633次，分时事件占比21.2%，盘后占比4.7%做代理判断，更偏短线。",
+        "data_status": "proxy",
+        "confidence": 0.742,
+        "evidence": {
+          "direct_order_count": 484,
+          "position_count": 545,
+          "asset_count": 88,
+          "intraday_share": 0.212,
+          "after_close_ratio": 0.0469,
+          "trade_module_ratio": 0.4552,
+          "technical_share": 0.6867
+        }
+      },
+      "交易反应速度": {
+        "label_value": "冲动决策型",
+        "business_reason": "帮助判断用户是否适合强刺激型触达和更及时的交易辅助。",
+        "assignment_reason": "在464次推荐/资讯/热点信号中，有294次在1小时内进入交易相关页，跟进率63.4%，中位滞后0.02分钟。",
+        "data_status": "proxy",
+        "confidence": 0.738,
+        "evidence": {
+          "signal_count": 464,
+          "trade_followup_count": 294,
+          "trade_followup_rate": 0.6336,
+          "median_signal_to_trade_min": 0.017
+        }
+      },
+      "仓位风格": {
+        "label_value": "重仓参与",
+        "business_reason": "影响风险提示强度、工具推荐类型和运营语气。",
+        "assignment_reason": "基于持仓相关545次、资产相关88次、盈亏/成本关注48次和交易页事件占比45.5%做弱代理推断，更接近重仓参与，不代表真实资金使用率。",
+        "data_status": "proxy",
+        "confidence": 0.74,
+        "evidence": {
+          "position_count": 545,
+          "asset_count": 88,
+          "pnl_focus_count": 48,
+          "buy_count": 210,
+          "sell_count": 118,
+          "trade_module_ratio": 0.4552
+        }
+      },
+      "换手风格": {
+        "label_value": "高换手",
+        "business_reason": "决定更适合推机会发现类内容还是组合跟踪类内容。",
+        "assignment_reason": "基于买卖/委托弱信号484次、涉及股票5只、Top1股票关注集中度45.0%做弱代理推断，换手更接近高换手。",
+        "data_status": "proxy",
+        "confidence": 0.644,
+        "evidence": {
+          "direct_order_count": 484,
+          "buy_count": 210,
+          "sell_count": 118,
+          "distinct_stock_count": 5,
+          "distinct_trade_stock_count": 4,
+          "top_stock_concentration": 0.4498
+        }
+      },
+      "盈亏处置风格": {
+        "label_value": "抗亏补仓",
+        "business_reason": "用于策略教育、风险控制和止盈止损工具推荐。",
+        "assignment_reason": "盈亏/成本关注48次，且买入弱信号210次明显高于卖出118次，弱代理更接近抗亏补仓。",
+        "data_status": "proxy",
+        "confidence": 0.62,
+        "evidence": {
+          "buy_count": 210,
+          "sell_count": 118,
+          "position_count": 545,
+          "pnl_focus_count": 48,
+          "loss_averaging_count": 0
+        }
+      },
+      "决策依据偏好": {
+        "label_value": "技术面驱动",
+        "business_reason": "决定首页内容流结构、推荐位排序和 Push 话术。",
+        "assignment_reason": "技术面相关572次，资讯事件180次，热点题材81次，基本面0次。",
+        "data_status": "direct",
+        "confidence": 0.815,
+        "evidence": {
+          "decision_counts": {
+            "hotspot": 81,
+            "news": 180,
+            "technical": 572
+          },
+          "content_total": 833,
+          "top_share": 0.6867
+        }
+      },
+      "热点参与倾向": {
+        "label_value": "低",
+        "business_reason": "决定是否优先推热点榜、涨停复盘和事件驱动内容。",
+        "assignment_reason": "热点/题材/社区相关内容占内容消费的9.7%，社区模块事件1次，首页推荐模块事件290次。",
+        "data_status": "direct",
+        "confidence": 0.589,
+        "evidence": {
+          "hotspot_ratio": 0.0972,
+          "community_count": 1,
+          "home_count": 290
+        }
+      },
+      "推荐触发敏感度": {
+        "label_value": "推荐驱动型",
+        "business_reason": "决定资源位更该给工具入口还是直接机会卡片。",
+        "assignment_reason": "推荐入口事件328次，自主研究入口事件694次，推荐入口占比32.1%，推荐后进入交易相关页的跟进率82.6%。",
+        "data_status": "proxy",
+        "confidence": 0.701,
+        "evidence": {
+          "recommend_surface_count": 328,
+          "self_research_count": 694,
+          "recommendation_ratio": 0.3209,
+          "recommend_to_trade_rate": 0.8265
+        }
+      },
+      "风险行为倾向": {
+        "label_value": "激进",
+        "business_reason": "决定运营语气、内容风险级别和转化策略。",
+        "assignment_reason": "该标签是基于高波动板块关注占比、盘中盯盘强度、热点参与度和信号后交易跟进率做的弱代理推断，其中成长/高波动股票关注占比49.4%，热点内容占比9.7%。",
+        "data_status": "proxy",
+        "confidence": 0.595,
+        "evidence": {
+          "growth_board_ratio": 0.4944,
+          "hotspot_ratio": 0.0972,
+          "trade_followup_rate": 0.6336,
+          "intraday_share": 0.212
+        }
+      },
+      "内容深度偏好": {
+        "label_value": "快读型",
+        "business_reason": "决定推快讯摘要还是长文解读。",
+        "assignment_reason": "深度阅读代理分数0.20，其中停留/时长类事件66次，详情/F10/评论等深度行为192次，展示类事件763次。",
+        "data_status": "proxy",
+        "confidence": 0.651,
+        "evidence": {
+          "content_depth_score": 0.2017,
+          "stay_like": 66,
+          "deep_like": 192,
+          "show_like": 763
+        }
+      },
+      "内容主题偏好": {
+        "label_value": "个股",
+        "business_reason": "决定资讯内容在个股、板块、复盘等主题上的分配。",
+        "assignment_reason": "主题事件中，个股相关713次，第二高主题策略相关221次。",
+        "data_status": "direct",
+        "confidence": 0.8,
+        "evidence": {
+          "theme_counts": {
+            "板块": 35,
+            "宏观": 12,
+            "个股": 713,
+            "策略": 221,
+            "复盘": 20,
+            "公告": 10
+          },
+          "top_theme_share": 0.7052
+        }
+      },
+      "内容形式偏好": {
+        "label_value": "图文型",
+        "business_reason": "决定优先推图文、视频、直播还是音频类素材。",
+        "assignment_reason": "图文相关内容事件148次，视频0次，直播0次，音频0次。",
+        "data_status": "direct",
+        "confidence": 0.8,
+        "evidence": {
+          "format_counts": {
+            "图文型": 148
+          }
+        }
+      },
+      "信息时效偏好": {
+        "label_value": "日内汇总型",
+        "business_reason": "决定更适合实时推送、日内汇总还是盘后复盘。",
+        "assignment_reason": "分时/K线事件占比21.2%，15点后访问占比4.7%，复盘相关事件20次，基本面相关模块0次。",
+        "data_status": "direct",
+        "confidence": 0.631,
+        "evidence": {
+          "intraday_share": 0.212,
+          "after_close_ratio": 0.0469,
+          "review_event_count": 20,
+          "fundamental_count": 0
+        }
+      }
+    }
+  },
+  {
+    "user_id": "597403628",
+    "window": {
+      "start": "2026-03-25",
+      "end": "2026-03-31",
+      "deduplicated": true
+    },
+    "summary": {
+      "total_events": 5659,
+      "active_days": 5,
+      "sessions": 20,
+      "events_per_active_day": 1131.8,
+      "avg_session_minutes": 28.89,
+      "top_modules": [
+        [
+          "intraday",
+          1941
+        ],
+        [
+          "community",
+          1340
+        ],
+        [
+          "watchlist",
+          767
+        ],
+        [
+          "home",
+          762
+        ],
+        [
+          "news",
+          391
+        ]
+      ],
+      "top_stocks": [
+        [
+          "002703",
+          570
+        ],
+        [
+          "003031",
+          396
+        ],
+        [
+          "513310",
+          229
+        ],
+        [
+          "000833",
+          114
+        ],
+        [
+          "600685",
+          107
+        ]
+      ]
+    },
+    "labels": {
+      "用户活跃等级": {
+        "label_value": "低活跃",
+        "business_reason": "决定触达频率、触达时机和运营资源优先级。",
+        "assignment_reason": "近7天活跃5天，日均去重事件1131.8次，日均会话4.0次，平均会话时长28.9分钟。",
+        "data_status": "direct",
+        "confidence": 0.679,
+        "evidence": {
+          "active_days": 5,
+          "window_days": 7,
+          "events_per_active_day": 1131.8,
+          "sessions_per_active_day": 4.0,
+          "avg_session_minutes": 28.89
+        }
+      },
+      "盘中关注度": {
+        "label_value": "盘中高活跃",
+        "business_reason": "决定内容和推送的最佳触达时段。",
+        "assignment_reason": "交易时段事件占比92.3%，15点后占比5.4%，夜间占比2.6%。",
+        "data_status": "direct",
+        "confidence": 0.831,
+        "evidence": {
+          "trading_hours_ratio": 0.9226,
+          "after_close_ratio": 0.0544,
+          "night_ratio": 0.0256
+        }
+      },
+      "市场关注强度": {
+        "label_value": "中度看盘",
+        "business_reason": "区分用户更适合简报型内容还是实时异动型内容。",
+        "assignment_reason": "分时/K线相关事件1941次，自选/复盘事件767次，折算后日均市场关注强度542.2。",
+        "data_status": "direct",
+        "confidence": 0.693,
+        "evidence": {
+          "intraday_count": 1941,
+          "watchlist_count": 767,
+          "news_count": 391,
+          "market_attention_per_day": 542.2
+        }
+      },
+      "交易周期偏好": {
+        "label_value": "中长期",
+        "business_reason": "决定更适合推热点异动工具，还是推深度研究与基本面内容。",
+        "assignment_reason": "基于显式买卖/委托弱信号0次、持仓/资产相关66次，分时事件占比34.3%，盘后占比5.4%做代理判断，更偏中长期。",
+        "data_status": "proxy",
+        "confidence": 0.65,
+        "evidence": {
+          "direct_order_count": 0,
+          "position_count": 5,
+          "asset_count": 61,
+          "intraday_share": 0.343,
+          "after_close_ratio": 0.0544,
+          "trade_module_ratio": 0.017,
+          "technical_share": 0.4912
+        }
+      },
+      "交易反应速度": {
+        "label_value": "审慎型",
+        "business_reason": "帮助判断用户是否适合强刺激型触达和更及时的交易辅助。",
+        "assignment_reason": "在2529次推荐/资讯/热点信号中，有232次在1小时内进入交易相关页，跟进率9.2%，中位滞后0.28分钟。",
+        "data_status": "proxy",
+        "confidence": 0.569,
+        "evidence": {
+          "signal_count": 2529,
+          "trade_followup_count": 232,
+          "trade_followup_rate": 0.0917,
+          "median_signal_to_trade_min": 0.283
+        }
+      },
+      "仓位风格": {
+        "label_value": "轻仓试探",
+        "business_reason": "影响风险提示强度、工具推荐类型和运营语气。",
+        "assignment_reason": "基于持仓相关5次、资产相关61次、盈亏/成本关注0次和交易页事件占比1.7%做弱代理推断，更接近轻仓试探，不代表真实资金使用率。",
+        "data_status": "proxy",
+        "confidence": 0.537,
+        "evidence": {
+          "position_count": 5,
+          "asset_count": 61,
+          "pnl_focus_count": 0,
+          "buy_count": 0,
+          "sell_count": 0,
+          "trade_module_ratio": 0.017
+        }
+      },
+      "换手风格": {
+        "label_value": "低换手",
+        "business_reason": "决定更适合推机会发现类内容还是组合跟踪类内容。",
+        "assignment_reason": "基于买卖/委托弱信号0次、涉及股票30只、Top1股票关注集中度27.0%做弱代理推断，换手更接近低换手。",
+        "data_status": "proxy",
+        "confidence": 0.525,
+        "evidence": {
+          "direct_order_count": 0,
+          "buy_count": 0,
+          "sell_count": 0,
+          "distinct_stock_count": 30,
+          "distinct_trade_stock_count": 1,
+          "top_stock_concentration": 0.27
+        }
+      },
+      "盈亏处置风格": {
+        "label_value": "数据不足以判断",
+        "business_reason": "用于策略教育、风险控制和止盈止损工具推荐。",
+        "assignment_reason": "当前仍缺少足够的盈亏结果和卖出后反馈链路，只能看到零散的交易弱信号，无法稳定区分止盈止损、抗亏补仓或持仓观察。",
+        "data_status": "insufficient",
+        "confidence": 0.2,
+        "evidence": {
+          "buy_count": 0,
+          "sell_count": 0,
+          "position_count": 5,
+          "pnl_focus_count": 0,
+          "loss_averaging_count": 0
+        }
+      },
+      "决策依据偏好": {
+        "label_value": "技术面驱动",
+        "business_reason": "决定首页内容流结构、推荐位排序和 Push 话术。",
+        "assignment_reason": "技术面相关3202次，资讯事件1033次，热点题材2010次，基本面274次。",
+        "data_status": "direct",
+        "confidence": 0.671,
+        "evidence": {
+          "decision_counts": {
+            "hotspot": 2010,
+            "news": 1033,
+            "technical": 3202,
+            "fundamental": 274
+          },
+          "content_total": 6519,
+          "top_share": 0.4912
+        }
+      },
+      "热点参与倾向": {
+        "label_value": "高",
+        "business_reason": "决定是否优先推热点榜、涨停复盘和事件驱动内容。",
+        "assignment_reason": "热点/题材/社区相关内容占内容消费的30.8%，社区模块事件1340次，首页推荐模块事件762次。",
+        "data_status": "direct",
+        "confidence": 0.775,
+        "evidence": {
+          "hotspot_ratio": 0.3083,
+          "community_count": 1340,
+          "home_count": 762
+        }
+      },
+      "推荐触发敏感度": {
+        "label_value": "推荐辅助型",
+        "business_reason": "决定资源位更该给工具入口还是直接机会卡片。",
+        "assignment_reason": "推荐入口事件769次，自主研究入口事件4496次，推荐入口占比14.6%，推荐后进入交易相关页的跟进率10.5%。",
+        "data_status": "proxy",
+        "confidence": 0.634,
+        "evidence": {
+          "recommend_surface_count": 769,
+          "self_research_count": 4496,
+          "recommendation_ratio": 0.1461,
+          "recommend_to_trade_rate": 0.1047
+        }
+      },
+      "风险行为倾向": {
+        "label_value": "平衡",
+        "business_reason": "决定运营语气、内容风险级别和转化策略。",
+        "assignment_reason": "该标签是基于高波动板块关注占比、盘中盯盘强度、热点参与度和信号后交易跟进率做的弱代理推断，其中成长/高波动股票关注占比0.6%，热点内容占比30.8%。",
+        "data_status": "proxy",
+        "confidence": 0.586,
+        "evidence": {
+          "growth_board_ratio": 0.0057,
+          "hotspot_ratio": 0.3083,
+          "trade_followup_rate": 0.0917,
+          "intraday_share": 0.343
+        }
+      },
+      "内容深度偏好": {
+        "label_value": "摘要型",
+        "business_reason": "决定推快讯摘要还是长文解读。",
+        "assignment_reason": "深度阅读代理分数0.37，其中停留/时长类事件271次，详情/F10/评论等深度行为824次，展示类事件3436次。",
+        "data_status": "proxy",
+        "confidence": 0.728,
+        "evidence": {
+          "content_depth_score": 0.3726,
+          "stay_like": 271,
+          "deep_like": 824,
+          "show_like": 3436
+        }
+      },
+      "内容主题偏好": {
+        "label_value": "个股",
+        "business_reason": "决定资讯内容在个股、板块、复盘等主题上的分配。",
+        "assignment_reason": "主题事件中，个股相关4371次，第二高主题策略相关1128次。",
+        "data_status": "direct",
+        "confidence": 0.8,
+        "evidence": {
+          "theme_counts": {
+            "板块": 171,
+            "个股": 4371,
+            "策略": 1128,
+            "复盘": 336,
+            "公告": 61,
+            "宏观": 60,
+            "财报": 5
+          },
+          "top_theme_share": 0.7128
+        }
+      },
+      "内容形式偏好": {
+        "label_value": "图文型",
+        "business_reason": "决定优先推图文、视频、直播还是音频类素材。",
+        "assignment_reason": "图文相关内容事件1915次，视频0次，直播0次，音频0次。",
+        "data_status": "direct",
+        "confidence": 0.8,
+        "evidence": {
+          "format_counts": {
+            "图文型": 1915
+          }
+        }
+      },
+      "信息时效偏好": {
+        "label_value": "实时型",
+        "business_reason": "决定更适合实时推送、日内汇总还是盘后复盘。",
+        "assignment_reason": "分时/K线事件占比34.3%，15点后访问占比5.4%，复盘相关事件336次，基本面相关模块274次。",
+        "data_status": "direct",
+        "confidence": 0.662,
+        "evidence": {
+          "intraday_share": 0.343,
+          "after_close_ratio": 0.0544,
+          "review_event_count": 336,
+          "fundamental_count": 274
+        }
+      }
+    }
+  },
+  {
+    "user_id": "659976200",
+    "window": {
+      "start": "2026-03-25",
+      "end": "2026-03-31",
+      "deduplicated": true
+    },
+    "summary": {
+      "total_events": 15633,
+      "active_days": 7,
+      "sessions": 31,
+      "events_per_active_day": 2233.29,
+      "avg_session_minutes": 61.07,
+      "top_modules": [
+        [
+          "intraday",
+          6644
+        ],
+        [
+          "watchlist",
+          3949
+        ],
+        [
+          "news",
+          1559
+        ],
+        [
+          "search",
+          1187
+        ],
+        [
+          "home",
+          896
+        ]
+      ],
+      "top_stocks": [
+        [
+          "300129",
+          690
+        ],
+        [
+          "300444",
+          651
+        ],
+        [
+          "002165",
+          480
+        ],
+        [
+          "300432",
+          121
+        ],
+        [
+          "688031",
+          120
+        ]
+      ]
+    },
+    "labels": {
+      "用户活跃等级": {
+        "label_value": "超高活跃",
+        "business_reason": "决定触达频率、触达时机和运营资源优先级。",
+        "assignment_reason": "近7天活跃7天，日均去重事件2233.3次，日均会话4.4次，平均会话时长61.1分钟。",
+        "data_status": "direct",
+        "confidence": 0.846,
+        "evidence": {
+          "active_days": 7,
+          "window_days": 7,
+          "events_per_active_day": 2233.29,
+          "sessions_per_active_day": 4.43,
+          "avg_session_minutes": 61.07
+        }
+      },
+      "盘中关注度": {
+        "label_value": "全天候活跃",
+        "business_reason": "决定内容和推送的最佳触达时段。",
+        "assignment_reason": "交易时段事件占比74.2%，15点后占比24.4%，夜间占比11.9%。",
+        "data_status": "direct",
+        "confidence": 0.786,
+        "evidence": {
+          "trading_hours_ratio": 0.742,
+          "after_close_ratio": 0.2442,
+          "night_ratio": 0.1194
+        }
+      },
+      "市场关注强度": {
+        "label_value": "重度盯盘",
+        "business_reason": "区分用户更适合简报型内容还是实时异动型内容。",
+        "assignment_reason": "分时/K线相关事件6644次，自选/复盘事件3949次，折算后日均市场关注强度1489.5。",
+        "data_status": "direct",
+        "confidence": 0.88,
+        "evidence": {
+          "intraday_count": 6644,
+          "watchlist_count": 3949,
+          "news_count": 1559,
+          "market_attention_per_day": 1489.54
+        }
+      },
+      "交易周期偏好": {
+        "label_value": "短线",
+        "business_reason": "决定更适合推热点异动工具，还是推深度研究与基本面内容。",
+        "assignment_reason": "基于显式买卖/委托弱信号27次、持仓/资产相关127次，分时事件占比42.5%，盘后占比24.4%做代理判断，更偏短线。",
+        "data_status": "proxy",
+        "confidence": 0.736,
+        "evidence": {
+          "direct_order_count": 27,
+          "position_count": 62,
+          "asset_count": 65,
+          "intraday_share": 0.425,
+          "after_close_ratio": 0.2442,
+          "trade_module_ratio": 0.0129,
+          "technical_share": 0.7217
+        }
+      },
+      "交易反应速度": {
+        "label_value": "审慎型",
+        "business_reason": "帮助判断用户是否适合强刺激型触达和更及时的交易辅助。",
+        "assignment_reason": "在2638次推荐/资讯/热点信号中，有508次在1小时内进入交易相关页，跟进率19.3%，中位滞后0.37分钟。",
+        "data_status": "proxy",
+        "confidence": 0.585,
+        "evidence": {
+          "signal_count": 2638,
+          "trade_followup_count": 508,
+          "trade_followup_rate": 0.1926,
+          "median_signal_to_trade_min": 0.367
+        }
+      },
+      "仓位风格": {
+        "label_value": "均衡参与",
+        "business_reason": "影响风险提示强度、工具推荐类型和运营语气。",
+        "assignment_reason": "基于持仓相关62次、资产相关65次、盈亏/成本关注0次和交易页事件占比1.3%做弱代理推断，更接近均衡参与，不代表真实资金使用率。",
+        "data_status": "proxy",
+        "confidence": 0.586,
+        "evidence": {
+          "position_count": 62,
+          "asset_count": 65,
+          "pnl_focus_count": 0,
+          "buy_count": 11,
+          "sell_count": 6,
+          "trade_module_ratio": 0.0129
+        }
+      },
+      "换手风格": {
+        "label_value": "中换手",
+        "business_reason": "决定更适合推机会发现类内容还是组合跟踪类内容。",
+        "assignment_reason": "基于买卖/委托弱信号27次、涉及股票194只、Top1股票关注集中度16.4%做弱代理推断，换手更接近中换手。",
+        "data_status": "proxy",
+        "confidence": 0.621,
+        "evidence": {
+          "direct_order_count": 27,
+          "buy_count": 11,
+          "sell_count": 6,
+          "distinct_stock_count": 194,
+          "distinct_trade_stock_count": 5,
+          "top_stock_concentration": 0.1642
+        }
+      },
+      "盈亏处置风格": {
+        "label_value": "数据不足以判断",
+        "business_reason": "用于策略教育、风险控制和止盈止损工具推荐。",
+        "assignment_reason": "当前仍缺少足够的盈亏结果和卖出后反馈链路，只能看到零散的交易弱信号，无法稳定区分止盈止损、抗亏补仓或持仓观察。",
+        "data_status": "insufficient",
+        "confidence": 0.2,
+        "evidence": {
+          "buy_count": 11,
+          "sell_count": 6,
+          "position_count": 62,
+          "pnl_focus_count": 0,
+          "loss_averaging_count": 0
+        }
+      },
+      "决策依据偏好": {
+        "label_value": "技术面驱动",
+        "business_reason": "决定首页内容流结构、推荐位排序和 Push 话术。",
+        "assignment_reason": "技术面相关7296次，资讯事件1492次，热点题材905次，基本面417次。",
+        "data_status": "direct",
+        "confidence": 0.84,
+        "evidence": {
+          "decision_counts": {
+            "news": 1492,
+            "hotspot": 905,
+            "technical": 7296,
+            "fundamental": 417
+          },
+          "content_total": 10110,
+          "top_share": 0.7217
+        }
+      },
+      "热点参与倾向": {
+        "label_value": "低",
+        "business_reason": "决定是否优先推热点榜、涨停复盘和事件驱动内容。",
+        "assignment_reason": "热点/题材/社区相关内容占内容消费的9.0%，社区模块事件49次，首页推荐模块事件896次。",
+        "data_status": "direct",
+        "confidence": 0.582,
+        "evidence": {
+          "hotspot_ratio": 0.0895,
+          "community_count": 49,
+          "home_count": 896
+        }
+      },
+      "推荐触发敏感度": {
+        "label_value": "推荐辅助型",
+        "business_reason": "决定资源位更该给工具入口还是直接机会卡片。",
+        "assignment_reason": "推荐入口事件1136次，自主研究入口事件9957次，推荐入口占比10.2%，推荐后进入交易相关页的跟进率19.2%。",
+        "data_status": "proxy",
+        "confidence": 0.678,
+        "evidence": {
+          "recommend_surface_count": 1136,
+          "self_research_count": 9957,
+          "recommendation_ratio": 0.1024,
+          "recommend_to_trade_rate": 0.1917
+        }
+      },
+      "风险行为倾向": {
+        "label_value": "激进",
+        "business_reason": "决定运营语气、内容风险级别和转化策略。",
+        "assignment_reason": "该标签是基于高波动板块关注占比、盘中盯盘强度、热点参与度和信号后交易跟进率做的弱代理推断，其中成长/高波动股票关注占比61.0%，热点内容占比9.0%。",
+        "data_status": "proxy",
+        "confidence": 0.612,
+        "evidence": {
+          "growth_board_ratio": 0.6104,
+          "hotspot_ratio": 0.0895,
+          "trade_followup_rate": 0.1926,
+          "intraday_share": 0.425
+        }
+      },
+      "内容深度偏好": {
+        "label_value": "摘要型",
+        "business_reason": "决定推快讯摘要还是长文解读。",
+        "assignment_reason": "深度阅读代理分数0.31，其中停留/时长类事件417次，详情/F10/评论等深度行为2353次，展示类事件9205次。",
+        "data_status": "proxy",
+        "confidence": 0.698,
+        "evidence": {
+          "content_depth_score": 0.3064,
+          "stay_like": 417,
+          "deep_like": 2353,
+          "show_like": 9205
+        }
+      },
+      "内容主题偏好": {
+        "label_value": "个股",
+        "business_reason": "决定资讯内容在个股、板块、复盘等主题上的分配。",
+        "assignment_reason": "主题事件中，个股相关9104次，第二高主题策略相关1592次。",
+        "data_status": "direct",
+        "confidence": 0.8,
+        "evidence": {
+          "theme_counts": {
+            "板块": 443,
+            "个股": 9104,
+            "策略": 1592,
+            "复盘": 410,
+            "公告": 152,
+            "财报": 2,
+            "宏观": 6
+          },
+          "top_theme_share": 0.7775
+        }
+      },
+      "内容形式偏好": {
+        "label_value": "图文型",
+        "business_reason": "决定优先推图文、视频、直播还是音频类素材。",
+        "assignment_reason": "图文相关内容事件1713次，视频11次，直播3次，音频0次。",
+        "data_status": "direct",
+        "confidence": 0.8,
+        "evidence": {
+          "format_counts": {
+            "图文型": 1713,
+            "视频型": 11,
+            "直播型": 3
+          }
+        }
+      },
+      "信息时效偏好": {
+        "label_value": "周期策略型",
+        "business_reason": "决定更适合实时推送、日内汇总还是盘后复盘。",
+        "assignment_reason": "分时/K线事件占比42.5%，15点后访问占比24.4%，复盘相关事件410次，基本面相关模块416次。",
+        "data_status": "direct",
+        "confidence": 0.682,
+        "evidence": {
+          "intraday_share": 0.425,
+          "after_close_ratio": 0.2442,
+          "review_event_count": 410,
+          "fundamental_count": 416
+        }
+      }
+    }
+  },
+  {
+    "user_id": "676381294",
+    "window": {
+      "start": "2026-03-25",
+      "end": "2026-03-31",
+      "deduplicated": true
+    },
+    "summary": {
+      "total_events": 2278,
+      "active_days": 7,
+      "sessions": 24,
+      "events_per_active_day": 325.43,
+      "avg_session_minutes": 10.38,
+      "top_modules": [
+        [
+          "home",
+          913
+        ],
+        [
+          "search",
+          316
+        ],
+        [
+          "intraday",
+          311
+        ],
+        [
+          "news",
+          224
+        ],
+        [
+          "other",
+          169
+        ]
+      ],
+      "top_stocks": [
+        [
+          "002738",
+          62
+        ],
+        [
+          "1A0001",
+          57
+        ],
+        [
+          "002261",
+          33
+        ],
+        [
+          "603529",
+          26
+        ],
+        [
+          "688195",
+          26
+        ]
+      ]
+    },
+    "labels": {
+      "用户活跃等级": {
+        "label_value": "中活跃",
+        "business_reason": "决定触达频率、触达时机和运营资源优先级。",
+        "assignment_reason": "近7天活跃7天，日均去重事件325.4次，日均会话3.4次，平均会话时长10.4分钟。",
+        "data_status": "direct",
+        "confidence": 0.711,
+        "evidence": {
+          "active_days": 7,
+          "window_days": 7,
+          "events_per_active_day": 325.43,
+          "sessions_per_active_day": 3.43,
+          "avg_session_minutes": 10.38
+        }
+      },
+      "盘中关注度": {
+        "label_value": "盘后活跃",
+        "business_reason": "决定内容和推送的最佳触达时段。",
+        "assignment_reason": "交易时段事件占比61.2%，15点后占比38.8%，夜间占比2.6%。",
+        "data_status": "direct",
+        "confidence": 0.753,
+        "evidence": {
+          "trading_hours_ratio": 0.6119,
+          "after_close_ratio": 0.3881,
+          "night_ratio": 0.0263
+        }
+      },
+      "市场关注强度": {
+        "label_value": "轻度看盘",
+        "business_reason": "区分用户更适合简报型内容还是实时异动型内容。",
+        "assignment_reason": "分时/K线相关事件311次，自选/复盘事件137次，折算后日均市场关注强度72.9。",
+        "data_status": "direct",
+        "confidence": 0.6,
+        "evidence": {
+          "intraday_count": 311,
+          "watchlist_count": 137,
+          "news_count": 224,
+          "market_attention_per_day": 72.89
+        }
+      },
+      "交易周期偏好": {
+        "label_value": "中长期",
+        "business_reason": "决定更适合推热点异动工具，还是推深度研究与基本面内容。",
+        "assignment_reason": "基于显式买卖/委托弱信号3次、持仓/资产相关84次，分时事件占比13.7%，盘后占比38.8%做代理判断，更偏中长期。",
+        "data_status": "proxy",
+        "confidence": 0.686,
+        "evidence": {
+          "direct_order_count": 3,
+          "position_count": 14,
+          "asset_count": 70,
+          "intraday_share": 0.1365,
+          "after_close_ratio": 0.3881,
+          "trade_module_ratio": 0.0632,
+          "technical_share": 0.4296
+        }
+      },
+      "交易反应速度": {
+        "label_value": "快决策型",
+        "business_reason": "帮助判断用户是否适合强刺激型触达和更及时的交易辅助。",
+        "assignment_reason": "在1128次推荐/资讯/热点信号中，有391次在1小时内进入交易相关页，跟进率34.7%，中位滞后0.02分钟。",
+        "data_status": "proxy",
+        "confidence": 0.664,
+        "evidence": {
+          "signal_count": 1128,
+          "trade_followup_count": 391,
+          "trade_followup_rate": 0.3466,
+          "median_signal_to_trade_min": 0.017
+        }
+      },
+      "仓位风格": {
+        "label_value": "均衡参与",
+        "business_reason": "影响风险提示强度、工具推荐类型和运营语气。",
+        "assignment_reason": "基于持仓相关14次、资产相关70次、盈亏/成本关注2次和交易页事件占比6.3%做弱代理推断，更接近均衡参与，不代表真实资金使用率。",
+        "data_status": "proxy",
+        "confidence": 0.563,
+        "evidence": {
+          "position_count": 14,
+          "asset_count": 70,
+          "pnl_focus_count": 2,
+          "buy_count": 3,
+          "sell_count": 0,
+          "trade_module_ratio": 0.0632
+        }
+      },
+      "换手风格": {
+        "label_value": "低换手",
+        "business_reason": "决定更适合推机会发现类内容还是组合跟踪类内容。",
+        "assignment_reason": "基于买卖/委托弱信号3次、涉及股票19只、Top1股票关注集中度17.5%做弱代理推断，换手更接近低换手。",
+        "data_status": "proxy",
+        "confidence": 0.518,
+        "evidence": {
+          "direct_order_count": 3,
+          "buy_count": 3,
+          "sell_count": 0,
+          "distinct_stock_count": 19,
+          "distinct_trade_stock_count": 1,
+          "top_stock_concentration": 0.1751
+        }
+      },
+      "盈亏处置风格": {
+        "label_value": "抗亏补仓",
+        "business_reason": "用于策略教育、风险控制和止盈止损工具推荐。",
+        "assignment_reason": "出现2次“跌破成本/亏损”相关信号，且买入弱信号3次高于卖出0次，弱代理更接近抗亏补仓。",
+        "data_status": "proxy",
+        "confidence": 0.507,
+        "evidence": {
+          "buy_count": 3,
+          "sell_count": 0,
+          "position_count": 14,
+          "pnl_focus_count": 2,
+          "loss_averaging_count": 2
+        }
+      },
+      "决策依据偏好": {
+        "label_value": "混合型",
+        "business_reason": "决定首页内容流结构、推荐位排序和 Push 话术。",
+        "assignment_reason": "技术面相关485次，资讯事件201次，热点题材431次，基本面12次。",
+        "data_status": "direct",
+        "confidence": 0.604,
+        "evidence": {
+          "decision_counts": {
+            "hotspot": 431,
+            "technical": 485,
+            "news": 201,
+            "fundamental": 12
+          },
+          "content_total": 1129,
+          "top_share": 0.4296
+        }
+      },
+      "热点参与倾向": {
+        "label_value": "高",
+        "business_reason": "决定是否优先推热点榜、涨停复盘和事件驱动内容。",
+        "assignment_reason": "热点/题材/社区相关内容占内容消费的38.2%，社区模块事件6次，首页推荐模块事件913次。",
+        "data_status": "direct",
+        "confidence": 0.84,
+        "evidence": {
+          "hotspot_ratio": 0.3818,
+          "community_count": 6,
+          "home_count": 913
+        }
+      },
+      "推荐触发敏感度": {
+        "label_value": "推荐驱动型",
+        "business_reason": "决定资源位更该给工具入口还是直接机会卡片。",
+        "assignment_reason": "推荐入口事件938次，自主研究入口事件997次，推荐入口占比48.5%，推荐后进入交易相关页的跟进率38.9%。",
+        "data_status": "proxy",
+        "confidence": 0.8,
+        "evidence": {
+          "recommend_surface_count": 938,
+          "self_research_count": 997,
+          "recommendation_ratio": 0.4848,
+          "recommend_to_trade_rate": 0.3892
+        }
+      },
+      "风险行为倾向": {
+        "label_value": "平衡",
+        "business_reason": "决定运营语气、内容风险级别和转化策略。",
+        "assignment_reason": "该标签是基于高波动板块关注占比、盘中盯盘强度、热点参与度和信号后交易跟进率做的弱代理推断，其中成长/高波动股票关注占比19.2%，热点内容占比38.2%。",
+        "data_status": "proxy",
+        "confidence": 0.594,
+        "evidence": {
+          "growth_board_ratio": 0.1921,
+          "hotspot_ratio": 0.3818,
+          "trade_followup_rate": 0.3466,
+          "intraday_share": 0.1365
+        }
+      },
+      "内容深度偏好": {
+        "label_value": "摘要型",
+        "business_reason": "决定推快讯摘要还是长文解读。",
+        "assignment_reason": "深度阅读代理分数0.35，其中停留/时长类事件270次，详情/F10/评论等深度行为410次，展示类事件1367次。",
+        "data_status": "proxy",
+        "confidence": 0.719,
+        "evidence": {
+          "content_depth_score": 0.3528,
+          "stay_like": 270,
+          "deep_like": 410,
+          "show_like": 1367
+        }
+      },
+      "内容主题偏好": {
+        "label_value": "个股",
+        "business_reason": "决定资讯内容在个股、板块、复盘等主题上的分配。",
+        "assignment_reason": "主题事件中，个股相关729次，第二高主题板块相关134次。",
+        "data_status": "direct",
+        "confidence": 0.8,
+        "evidence": {
+          "theme_counts": {
+            "板块": 134,
+            "个股": 729,
+            "宏观": 50,
+            "策略": 97,
+            "公告": 66,
+            "复盘": 16,
+            "财报": 12
+          },
+          "top_theme_share": 0.6603
+        }
+      },
+      "内容形式偏好": {
+        "label_value": "图文型",
+        "business_reason": "决定优先推图文、视频、直播还是音频类素材。",
+        "assignment_reason": "图文相关内容事件202次，视频0次，直播0次，音频0次。",
+        "data_status": "direct",
+        "confidence": 0.8,
+        "evidence": {
+          "format_counts": {
+            "图文型": 202
+          }
+        }
+      },
+      "信息时效偏好": {
+        "label_value": "盘后复盘型",
+        "business_reason": "决定更适合实时推送、日内汇总还是盘后复盘。",
+        "assignment_reason": "分时/K线事件占比13.7%，15点后访问占比38.8%，复盘相关事件16次，基本面相关模块12次。",
+        "data_status": "direct",
+        "confidence": 0.673,
+        "evidence": {
+          "intraday_share": 0.1365,
+          "after_close_ratio": 0.3881,
+          "review_event_count": 16,
+          "fundamental_count": 12
+        }
+      }
+    }
+  },
+  {
+    "user_id": "681311968",
+    "window": {
+      "start": "2026-03-25",
+      "end": "2026-03-31",
+      "deduplicated": true
+    },
+    "summary": {
+      "total_events": 13513,
+      "active_days": 7,
+      "sessions": 44,
+      "events_per_active_day": 1930.43,
+      "avg_session_minutes": 52.26,
+      "top_modules": [
+        [
+          "community",
+          3433
+        ],
+        [
+          "intraday",
+          2855
+        ],
+        [
+          "watchlist",
+          2052
+        ],
+        [
+          "trade",
+          1853
+        ],
+        [
+          "home",
+          1162
+        ]
+      ],
+      "top_stocks": [
+        [
+          "600988",
+          401
+        ],
+        [
+          "603626",
+          381
+        ],
+        [
+          "600703",
+          352
+        ],
+        [
+          "301611",
+          271
+        ],
+        [
+          "000592",
+          235
+        ]
+      ]
+    },
+    "labels": {
+      "用户活跃等级": {
+        "label_value": "超高活跃",
+        "business_reason": "决定触达频率、触达时机和运营资源优先级。",
+        "assignment_reason": "近7天活跃7天，日均去重事件1930.4次，日均会话6.3次，平均会话时长52.3分钟。",
+        "data_status": "direct",
+        "confidence": 0.852,
+        "evidence": {
+          "active_days": 7,
+          "window_days": 7,
+          "events_per_active_day": 1930.43,
+          "sessions_per_active_day": 6.29,
+          "avg_session_minutes": 52.26
+        }
+      },
+      "盘中关注度": {
+        "label_value": "盘中高活跃",
+        "business_reason": "决定内容和推送的最佳触达时段。",
+        "assignment_reason": "交易时段事件占比87.4%，15点后占比10.3%，夜间占比2.3%。",
+        "data_status": "direct",
+        "confidence": 0.818,
+        "evidence": {
+          "trading_hours_ratio": 0.874,
+          "after_close_ratio": 0.1034,
+          "night_ratio": 0.0226
+        }
+      },
+      "市场关注强度": {
+        "label_value": "中度看盘",
+        "business_reason": "区分用户更适合简报型内容还是实时异动型内容。",
+        "assignment_reason": "分时/K线相关事件2855次，自选/复盘事件2052次，折算后日均市场关注强度667.4。",
+        "data_status": "direct",
+        "confidence": 0.718,
+        "evidence": {
+          "intraday_count": 2855,
+          "watchlist_count": 2052,
+          "news_count": 438,
+          "market_attention_per_day": 667.4
+        }
+      },
+      "交易周期偏好": {
+        "label_value": "波段",
+        "business_reason": "决定更适合推热点异动工具，还是推深度研究与基本面内容。",
+        "assignment_reason": "基于显式买卖/委托弱信号237次、持仓/资产相关1511次，分时事件占比21.1%，盘后占比10.3%做代理判断，更偏波段。",
+        "data_status": "proxy",
+        "confidence": 0.698,
+        "evidence": {
+          "direct_order_count": 237,
+          "position_count": 1258,
+          "asset_count": 253,
+          "intraday_share": 0.2113,
+          "after_close_ratio": 0.1034,
+          "trade_module_ratio": 0.1371,
+          "technical_share": 0.466
+        }
+      },
+      "交易反应速度": {
+        "label_value": "冲动决策型",
+        "business_reason": "帮助判断用户是否适合强刺激型触达和更及时的交易辅助。",
+        "assignment_reason": "在5035次推荐/资讯/热点信号中，有3669次在1小时内进入交易相关页，跟进率72.9%，中位滞后0.08分钟。",
+        "data_status": "proxy",
+        "confidence": 0.755,
+        "evidence": {
+          "signal_count": 5035,
+          "trade_followup_count": 3669,
+          "trade_followup_rate": 0.7287,
+          "median_signal_to_trade_min": 0.083
+        }
+      },
+      "仓位风格": {
+        "label_value": "重仓参与",
+        "business_reason": "影响风险提示强度、工具推荐类型和运营语气。",
+        "assignment_reason": "基于持仓相关1258次、资产相关253次、盈亏/成本关注203次和交易页事件占比13.7%做弱代理推断，更接近重仓参与，不代表真实资金使用率。",
+        "data_status": "proxy",
+        "confidence": 0.687,
+        "evidence": {
+          "position_count": 1258,
+          "asset_count": 253,
+          "pnl_focus_count": 203,
+          "buy_count": 121,
+          "sell_count": 74,
+          "trade_module_ratio": 0.1371
+        }
+      },
+      "换手风格": {
+        "label_value": "高换手",
+        "business_reason": "决定更适合推机会发现类内容还是组合跟踪类内容。",
+        "assignment_reason": "基于买卖/委托弱信号237次、涉及股票59只、Top1股票关注集中度9.8%做弱代理推断，换手更接近高换手。",
+        "data_status": "proxy",
+        "confidence": 0.689,
+        "evidence": {
+          "direct_order_count": 237,
+          "buy_count": 121,
+          "sell_count": 74,
+          "distinct_stock_count": 59,
+          "distinct_trade_stock_count": 16,
+          "top_stock_concentration": 0.098
+        }
+      },
+      "盈亏处置风格": {
+        "label_value": "抗亏补仓",
+        "business_reason": "用于策略教育、风险控制和止盈止损工具推荐。",
+        "assignment_reason": "盈亏/成本关注203次，且买入弱信号121次明显高于卖出74次，弱代理更接近抗亏补仓。",
+        "data_status": "proxy",
+        "confidence": 0.66,
+        "evidence": {
+          "buy_count": 121,
+          "sell_count": 74,
+          "position_count": 1258,
+          "pnl_focus_count": 203,
+          "loss_averaging_count": 0
+        }
+      },
+      "决策依据偏好": {
+        "label_value": "技术面驱动",
+        "business_reason": "决定首页内容流结构、推荐位排序和 Push 话术。",
+        "assignment_reason": "技术面相关4515次，资讯事件1590次，热点题材3577次，基本面6次。",
+        "data_status": "direct",
+        "confidence": 0.628,
+        "evidence": {
+          "decision_counts": {
+            "news": 1590,
+            "hotspot": 3577,
+            "technical": 4515,
+            "fundamental": 6
+          },
+          "content_total": 9688,
+          "top_share": 0.466
+        }
+      },
+      "热点参与倾向": {
+        "label_value": "高",
+        "business_reason": "决定是否优先推热点榜、涨停复盘和事件驱动内容。",
+        "assignment_reason": "热点/题材/社区相关内容占内容消费的36.9%，社区模块事件3433次，首页推荐模块事件1162次。",
+        "data_status": "direct",
+        "confidence": 0.829,
+        "evidence": {
+          "hotspot_ratio": 0.3692,
+          "community_count": 3433,
+          "home_count": 1162
+        }
+      },
+      "推荐触发敏感度": {
+        "label_value": "推荐辅助型",
+        "business_reason": "决定资源位更该给工具入口还是直接机会卡片。",
+        "assignment_reason": "推荐入口事件1642次，自主研究入口事件7033次，推荐入口占比18.9%，推荐后进入交易相关页的跟进率76.6%。",
+        "data_status": "proxy",
+        "confidence": 0.591,
+        "evidence": {
+          "recommend_surface_count": 1642,
+          "self_research_count": 7033,
+          "recommendation_ratio": 0.1893,
+          "recommend_to_trade_rate": 0.7661
+        }
+      },
+      "风险行为倾向": {
+        "label_value": "激进",
+        "business_reason": "决定运营语气、内容风险级别和转化策略。",
+        "assignment_reason": "该标签是基于高波动板块关注占比、盘中盯盘强度、热点参与度和信号后交易跟进率做的弱代理推断，其中成长/高波动股票关注占比19.5%，热点内容占比36.9%。",
+        "data_status": "proxy",
+        "confidence": 0.633,
+        "evidence": {
+          "growth_board_ratio": 0.1952,
+          "hotspot_ratio": 0.3692,
+          "trade_followup_rate": 0.7287,
+          "intraday_share": 0.2113
+        }
+      },
+      "内容深度偏好": {
+        "label_value": "摘要型",
+        "business_reason": "决定推快讯摘要还是长文解读。",
+        "assignment_reason": "深度阅读代理分数0.31，其中停留/时长类事件749次，详情/F10/评论等深度行为1930次，展示类事件7272次。",
+        "data_status": "proxy",
+        "confidence": 0.698,
+        "evidence": {
+          "content_depth_score": 0.3072,
+          "stay_like": 749,
+          "deep_like": 1930,
+          "show_like": 7272
+        }
+      },
+      "内容主题偏好": {
+        "label_value": "个股",
+        "business_reason": "决定资讯内容在个股、板块、复盘等主题上的分配。",
+        "assignment_reason": "主题事件中，个股相关6259次，第二高主题策略相关1461次。",
+        "data_status": "direct",
+        "confidence": 0.8,
+        "evidence": {
+          "theme_counts": {
+            "个股": 6259,
+            "策略": 1461,
+            "复盘": 545,
+            "宏观": 175,
+            "公告": 91,
+            "板块": 136,
+            "财报": 6
+          },
+          "top_theme_share": 0.7217
+        }
+      },
+      "内容形式偏好": {
+        "label_value": "图文型",
+        "business_reason": "决定优先推图文、视频、直播还是音频类素材。",
+        "assignment_reason": "图文相关内容事件3277次，视频0次，直播0次，音频0次。",
+        "data_status": "direct",
+        "confidence": 0.8,
+        "evidence": {
+          "format_counts": {
+            "图文型": 3277
+          }
+        }
+      },
+      "信息时效偏好": {
+        "label_value": "日内汇总型",
+        "business_reason": "决定更适合实时推送、日内汇总还是盘后复盘。",
+        "assignment_reason": "分时/K线事件占比21.1%，15点后访问占比10.3%，复盘相关事件545次，基本面相关模块6次。",
+        "data_status": "direct",
+        "confidence": 0.631,
+        "evidence": {
+          "intraday_share": 0.2113,
+          "after_close_ratio": 0.1034,
+          "review_event_count": 545,
+          "fundamental_count": 6
+        }
+      }
+    }
+  }
+]

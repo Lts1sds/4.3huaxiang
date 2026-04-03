@@ -1,0 +1,534 @@
+user_event_labels_2026-03-25_03-31.json 说明文档
+
+一、整体结构
+这个 JSON 顶层是一个数组，每个元素代表一个用户在 2026-03-25 到 2026-03-31 这个时间窗口内的画像结果。
+
+每个用户对象包含 4 个部分：
+1. user_id
+   用户 ID。
+2. window
+   本次画像使用的时间窗口信息。
+   - start: 开始日期
+   - end: 结束日期
+   - deduplicated: 是否对原始事件做过去重
+3. summary
+   用户在该时间窗口内的关键摘要统计。
+4. labels
+   16 个画像标签的输出结果。
+
+
+二、summary 部分说明
+summary 用来提供“少量但关键”的基础统计，方便快速理解用户行为轮廓。
+
+1. total_events
+   去重后的总事件数。
+   它表示该用户在窗口期内被系统识别到的行为总量，是整体活跃度和行为丰富度的基础量纲。
+
+2. active_days
+   有行为发生的自然日数量。
+   它反映用户是“连续来”还是“集中某一天大量操作”。
+
+3. sessions
+   会话数。
+   当前规则里，相邻两次行为如果间隔超过 30 分钟，就会切成新的 session。
+   所以它更接近“使用轮次”而不是登录次数。
+
+4. events_per_active_day
+   日均事件数。
+   计算方式大致是 total_events / active_days。
+   它反映用户在活跃日里的操作密度。
+
+5. avg_session_minutes
+   平均会话时长，单位分钟。
+   它反映用户每轮使用停留多久。
+
+6. top_modules
+   用户访问最多的前 5 个模块，格式是 [模块名, 次数]。
+   当前模块含义如下：
+   - trade: 交易、持仓、资产、撤单等交易相关行为
+   - fundamental: F10、简况、财报、研报、业绩等基本面信息
+   - news: 新闻、资讯、快讯、公告、消息
+   - community: 论股、评论、投票、社区互动
+   - home: 首页、推荐流、发现流、卡片区
+   - search: 搜索、问财
+   - watchlist: 自选、复盘
+   - intraday: 分时、日 K、K 线、五档、指标、行情
+   - ai: AI 助手、智能工具箱
+   - other: 无法稳定归类到以上模块的行为
+
+7. top_stocks
+   用户提及或访问最多的前 5 只股票，格式是 [股票代码, 次数]。
+   它主要反映用户关注集中在哪些标的上。
+
+
+三、labels 中每个标签的公共字段说明
+每个 label 都是一个对象，结构统一。
+
+1. label_value
+   最终标签值，也就是判定结果。
+
+2. business_reason
+   这个标签为什么对业务有价值。
+   它是固定说明，不是针对某个具体用户动态生成的。
+
+3. assignment_reason
+   这次为什么给出这个标签值。
+   它会引用该用户的关键统计或关键弱信号，是最适合人工复核的字段。
+
+4. data_status
+   这个标签是用什么强度的数据判出来的。
+   - direct: 可以直接从行为统计比较稳定地判断
+   - proxy: 没有账户真值，用行为弱信号做代理判断
+   - insufficient: 当前数据不足，主动放弃判断
+
+5. confidence
+   规则系统给出的置信度分数，范围 0 到 1。
+   它适合做相对排序，不建议理解成严格概率。
+
+6. evidence
+   这个标签判定时用到的关键证据字段。
+   不同标签的 evidence 结构不完全一样。
+
+
+四、labels 的前置派生特征与公共规则
+
+在看每个 label 之前，先明确几类公共特征，因为很多标签直接依赖这些中间变量。
+
+1. 时间占比类特征
+   - trading_hours_ratio = 交易时段事件数 / total_events
+     交易时段定义为 09:00 <= hour < 12:00 或 13:00 <= hour < 15:00。
+   - after_close_ratio = 15:00 <= hour < 24:00 的事件数 / total_events
+   - night_ratio = hour >= 20 或 hour < 06 的事件数 / total_events
+   - morning_ratio = 09:00 <= hour < 12:00 的事件数 / total_events
+   - afternoon_ratio = 13:00 <= hour < 15:00 的事件数 / total_events
+
+2. 会话相关特征
+   - session 的切分规则：相邻两条行为如果时间间隔大于 30 分钟，就切成新的 session。
+   - sessions_per_active_day = sessions / active_days
+   - avg_session_minutes = 每个 session 的持续分钟数平均值
+
+3. 模块与内容类特征
+   - primary_module 由关键词命中决定，命中顺序固定为：
+     trade -> fundamental -> community -> news -> home -> search -> watchlist -> intraday -> ai -> other
+   - content_total = technical + fundamental + news + hotspot 四类 decision 事件总和
+   - hotspot_ratio = decision_counts["hotspot"] / content_total
+   - market_attention_per_day = (intraday_count + 0.8 * watchlist_count + 0.4 * news_count) / active_days
+   - content_depth_score =
+     (deep_like + 1.2 * stay_like + 1.5 * fundamental_count + review_like)
+     /
+     (show_like + click_like + deep_like + stay_like)
+
+4. 股票类特征
+   - distinct_stock_count = 用户窗口内提及过的股票代码数量
+   - distinct_trade_stock_count = 在交易弱信号事件里提及过的股票代码数量
+   - top_stock_concentration = top1 股票提及次数 / 全部股票提及次数
+   - growth_board_ratio = 创业板/科创板/北交所等高波动代码提及占比
+     代码前缀命中：
+     300, 301, 688, 920, 830, 831, 832, 833, 834, 835, 836, 837, 838, 839
+   - etf_ratio = ETF 代码提及占比
+     代码前缀命中：
+     159, 510, 511, 512, 513, 515, 516, 517, 518, 560, 561, 562, 563, 588
+
+5. 交易弱信号提取规则
+   首先定义 trade_context。
+   只要事件文本中包含以下任一内容，就认为该事件处于交易上下文：
+   - 中文关键词：交易、下单、持仓、资产、委托、撤单
+   - 英文/拼音片段：jiaoyi, xiadan, mairu, maichu, chicang, zichan, chedan
+
+   在 trade_context 下，进一步提取：
+   - buy: 包含“买入”或 “mairu”
+   - sell: 包含“卖出”或 “maichu”
+   - position: 包含“持仓”或 “chicang”
+   - asset: 包含“资产”或 “zichan”
+   - order: 在 trade_context 下包含“撤单 / 委托 / 订单 / 成单”
+   - pnl_focus:
+     在 trade_context 下包含“成本 / 盈亏 / 跌破成本 / 止盈 / 止损”
+     或者事件中包含“月收益”且同时包含“资产”或 “thszcfx”
+   - loss_averaging:
+     在 trade_context 下包含“跌破成本”或“亏损”
+   - refresh:
+     在 trade_context 下包含“刷新”
+   - sort:
+     在 trade_context 下包含“升序”或“降序”
+
+   常用组合变量：
+   - direct_order_count = buy + sell + order
+   - trade_presence = direct_order_count + position + asset
+   - position_presence = position + asset + pnl_focus
+   - trade_module_ratio = module_counts["trade"] / total_events
+   - technical_share = decision_counts["technical"] / content_total
+
+6. 推荐/信号跟进链路规则
+   所有事件会被先映射成 transition_role：
+   - trade
+   - recommend
+   - news
+   - hotspot
+   - research
+   - other
+
+   其中：
+   - signal_count = role 属于 recommend/news/hotspot 的事件数
+   - recommend_events = role 属于 recommend 的事件数
+   - 如果一个 signal 事件后面 30 条事件内、且 60 分钟内，第一次出现 trade 事件，则记为一次有效跟进
+   - trade_followup_count = 有效跟进次数
+   - trade_followup_rate = trade_followup_count / signal_count
+   - median_signal_to_trade_min = 有效跟进的中位滞后分钟数
+   - recommend_to_trade_rate = recommend 事件形成有效跟进的比例
+
+7. 批内归一化规则
+   有些标签不是直接拿原值判断，而是先对当前这批用户做 min-max 归一化。
+   规则是：
+   - 最小值映射到 0
+   - 最大值映射到 1
+   - 如果整批所有用户该值都一样，则统一映射到 0.5
+
+   当前参与批内归一化的指标有：
+   - active_days_ratio = active_days / total_window_days
+   - events_per_active_day
+   - sessions_per_active_day
+   - avg_session_minutes
+   - market_attention_per_day
+   - trade_followup_rate
+   - median_signal_to_trade_min
+   - hotspot_ratio
+   - growth_board_ratio
+   - intraday_share = intraday_count / total_events
+
+
+五、每个 label 的精确判定规则
+
+1. 用户活跃等级
+   先计算：
+   score =
+   0.30 * norm(active_days_ratio)
+   + 0.30 * norm(events_per_active_day)
+   + 0.20 * norm(sessions_per_active_day)
+   + 0.20 * norm(avg_session_minutes)
+
+   判定顺序严格如下：
+   - 如果 active_days <= 1 且 total_events < 80，直接判定为“沉默用户”
+   - 否则，如果 score < 0.30，判定为“低活跃”
+   - 否则，如果 score < 0.55，判定为“中活跃”
+   - 否则，如果 score < 0.78，判定为“高活跃”
+   - 否则，判定为“超高活跃”
+
+   confidence = clamp(0.60 + score * 0.30, floor=0.55, ceiling=0.92)
+
+2. 盘中关注度
+   判定顺序严格如下：
+   - 如果 night_ratio >= 0.22 且 trading_hours_ratio < 0.55，判定为“非交易时段活跃”
+   - 否则，如果 after_close_ratio >= 0.30，判定为“盘后活跃”
+   - 否则，如果 trading_hours_ratio >= 0.60 且 after_close_ratio >= 0.18，判定为“全天候活跃”
+   - 否则，判定为“盘中高活跃”
+
+   confidence = clamp(0.60 + max(trading_hours_ratio, after_close_ratio, night_ratio) * 0.25, floor=0.55, ceiling=0.92)
+
+3. 市场关注强度
+   先计算：
+   market_attention_per_day = (intraday_count + 0.8 * watchlist_count + 0.4 * news_count) / active_days
+   score = norm(market_attention_per_day)
+
+   判定规则：
+   - score < 0.25 -> “轻度看盘”
+   - 0.25 <= score < 0.72 -> “中度看盘”
+   - score >= 0.72 -> “重度盯盘”
+
+   confidence = clamp(0.60 + score * 0.28, floor=0.55, ceiling=0.92)
+
+4. 交易周期偏好
+   先计算：
+   - direct_order_count = buy + sell + order
+   - trade_presence = direct_order_count + position + asset
+   - intraday_share = intraday_count / total_events
+   - trade_module_ratio = trade_module_count / total_events
+   - technical_share = technical_count / content_total
+
+   先判 insufficient：
+   - 如果 trade_presence < 20 且 trade_module_count < 40，直接判为“数据不足以判断”
+
+   否则继续判断：
+   - short_signal 为真，当且仅当：
+     direct_order_count >= 20
+     且 technical_share >= 0.40
+     且满足以下任一条件：
+       1) intraday_share >= 0.25 且 trading_hours_ratio >= 0.72
+       2) trade_module_ratio >= 0.20
+
+   - long_signal 为真，当且仅当：
+     direct_order_count <= 12
+     且满足以下任一条件：
+       1) after_close_ratio >= 0.20
+       2) fundamental_count >= 120
+       3) content_depth_score >= 0.36
+
+   最终标签：
+   - short_signal 为真 -> “短线”
+   - 否则，如果 long_signal 为真 -> “中长期”
+   - 否则 -> “波段”
+
+   confidence =
+   clamp(
+     0.50
+     + min(0.16, trade_presence / 120 * 0.16)
+     + min(0.12, max(intraday_share, trade_module_ratio, after_close_ratio) * 0.18),
+     floor=0.50,
+     ceiling=0.78
+   )
+
+5. 交易反应速度
+   先判 insufficient：
+   - 如果 signal_count < 80，或 median_signal_to_trade_min 为 None，直接判为“数据不足以判断”
+
+   否则计算：
+   - lag_norm = 1 - norm(median_signal_to_trade_min)
+   - score = 0.70 * norm(trade_followup_rate) + 0.30 * lag_norm
+
+   判定规则：
+   - score < 0.34 -> “审慎型”
+   - 0.34 <= score < 0.67 -> “快决策型”
+   - score >= 0.67 -> “冲动决策型”
+
+   confidence = clamp(0.52 + score * 0.25, floor=0.52, ceiling=0.82)
+
+6. 仓位风格
+   先计算：
+   - position_presence = position + asset + pnl_focus
+   - trade_module_ratio = trade_module_count / total_events
+
+   先判 insufficient：
+   - 如果 position_presence < 12 且 trade_module_count < 40，直接判为“数据不足以判断”
+
+   否则按以下顺序判断：
+   - 如果 trade_module_ratio >= 0.12，且 position >= 150 或 asset >= 120 或 pnl_focus >= 20，判为“重仓参与”
+   - 否则，如果 trade_module_ratio < 0.06，且 position <= 30，且 asset <= 80，且 buy + sell <= 20，判为“轻仓试探”
+   - 否则，判为“均衡参与”
+
+   confidence =
+   clamp(
+     0.48
+     + min(0.18, position_presence / 220 * 0.18)
+     + min(0.08, trade_module_ratio * 0.20),
+     floor=0.48,
+     ceiling=0.74
+   )
+
+7. 换手风格
+   先计算：
+   - direct_order_count = buy + sell + order
+   - trade_module_ratio = trade_module_count / total_events
+
+   判定规则：
+   - 如果满足以下任一条件，判为“高换手”：
+     1) direct_order_count >= 120
+     2) buy + sell >= 80 且 distinct_stock_count >= 30
+     3) trade_module_ratio >= 0.18
+   - 否则，如果同时满足以下全部条件，判为“低换手”：
+     1) direct_order_count <= 12
+     2) buy + sell <= 8
+     3) (position + asset >= 20) 或 after_close_ratio >= 0.18
+   - 其他情况全部判为“中换手”
+
+   confidence =
+   clamp(
+     0.50
+     + min(0.14, direct_order_count / 180 * 0.14)
+     + min(0.10, distinct_stock_count / 120 * 0.10),
+     floor=0.50,
+     ceiling=0.76
+   )
+
+8. 盈亏处置风格
+   判定顺序严格如下：
+   - 如果 loss_averaging >= 1，判为“抗亏补仓”
+   - 否则，如果 pnl_focus >= 25 且 buy >= max(12, sell * 1.35)，判为“抗亏补仓”
+   - 否则，如果 pnl_focus >= 6 且 sell >= max(8, buy * 0.55)，判为“止盈止损”
+   - 否则，如果 pnl_focus >= 3 且 position >= 20 且 buy + sell < 25，判为“持仓观察”
+   - 否则，判为“数据不足以判断”
+
+   confidence =
+   clamp(
+     0.46 + min(0.20, (pnl_focus + loss_averaging * 6) / 60 * 0.20),
+     floor=0.46,
+     ceiling=0.72
+   )
+
+9. 决策依据偏好
+   先判 insufficient：
+   - 如果 content_total < 120，直接判为“数据不足以判断”
+
+   否则计算：
+   - top_name = decision_counts 中次数最高的类别
+   - top_count = 最高次数
+   - second_count = 第二高次数
+   - top_share = top_count / content_total
+   - close_competition = second_count > 0 且 top_count / second_count < 1.2
+
+   判定规则：
+   - 如果 top_share < 0.45，或 close_competition 为真，判为“混合型”
+   - 否则按 top_name 映射：
+     technical -> “技术面驱动”
+     fundamental -> “基本面驱动”
+     news -> “资讯事件驱动”
+     hotspot -> “热点题材驱动”
+
+   confidence =
+   clamp(
+     0.58 + min(0.26, abs(top_share - second_count / content_total) * 0.5),
+     floor=0.55,
+     ceiling=0.92
+   )
+
+10. 热点参与倾向
+   先计算：
+   - hotspot_ratio = hotspot_count / content_total
+   - score = norm(hotspot_ratio)
+
+   判定规则：
+   - score < 0.34 -> “低”
+   - 0.34 <= score < 0.67 -> “中”
+   - score >= 0.67 -> “高”
+
+   confidence = clamp(0.58 + score * 0.26, floor=0.55, ceiling=0.92)
+
+11. 推荐触发敏感度
+   先计算：
+   - recommendation_ratio = recommend_surface_count / (recommend_surface_count + self_research_count)
+
+   判定规则：
+   - 如果 recommendation_ratio < 0.14 且 recommend_to_trade_rate < 0.08，判为“自主研究型”
+   - 否则，如果 recommendation_ratio < 0.26，判为“推荐辅助型”
+   - 否则，判为“推荐驱动型”
+
+   confidence = clamp(0.58 + min(0.22, abs(recommendation_ratio - 0.20)), floor=0.54, ceiling=0.82)
+
+12. 风险行为倾向
+   先计算：
+   - intraday_share = intraday_count / total_events
+   - score =
+     0.35 * norm(intraday_share)
+     + 0.25 * norm(hotspot_ratio)
+     + 0.20 * norm(trade_followup_rate)
+     + 0.20 * norm(growth_board_ratio)
+
+   但最终标签不是直接用 score 切分，而是用以下硬条件：
+   - 如果满足以下任一条件，判为“激进”：
+     1) growth_board_ratio >= 0.45
+     2) trade_followup_rate >= 0.60 且 hotspot_ratio >= 0.28
+     3) intraday_share >= 0.40 且 growth_board_ratio >= 0.25
+   - 否则，如果同时满足以下全部条件，判为“保守”：
+     1) growth_board_ratio <= 0.10
+     2) trade_followup_rate <= 0.12
+     3) hotspot_ratio <= 0.20
+   - 其他情况全部判为“平衡”
+
+   confidence = clamp(0.50 + score * 0.24, floor=0.50, ceiling=0.78)
+
+13. 内容深度偏好
+   直接使用：
+   - score = content_depth_score
+
+   判定规则：
+   - score < 0.22 -> “快读型”
+   - 0.22 <= score < 0.42 -> “摘要型”
+   - score >= 0.42 -> “深读型”
+
+   confidence = clamp(0.56 + min(0.24, score * 0.45), floor=0.56, ceiling=0.84)
+
+14. 内容主题偏好
+   先判 insufficient：
+   - 如果 theme_counts 为空，直接判为“数据不足以判断”
+
+   否则计算：
+   - top_theme = 主题计数第一名
+   - top_count = 第一名次数
+   - second_count = 第二名次数
+   - total = 全部主题事件总数
+
+   初始映射规则：
+   - 如果 top_theme == "复盘" 且 after_close_ratio >= 0.18 -> “复盘”
+   - 否则，如果 top_theme == "板块" -> “板块”
+   - 否则，如果 top_theme == "宏观" -> “宏观”
+   - 否则，如果 top_theme == "策略" -> “策略”
+   - 否则，如果 top_theme == "财报" -> “财报”
+   - 否则，如果 top_theme == "公告" -> “公告”
+   - 否则 -> “个股”
+
+   之后有一个仅针对“个股”的近似平局修正：
+   - 如果 second_count > 0 且 top_count / second_count < 1.15 且当前 value == "个股"
+     则：
+     - 如果 theme_counts["复盘"] >= second_count，改判为“复盘”
+     - 否则仍为“个股”
+
+   confidence =
+   clamp(
+     0.58 + min(0.22, abs(top_count - second_count) / total * 1.5),
+     floor=0.55,
+     ceiling=0.92
+   )
+
+15. 内容形式偏好
+   先统计：
+   - text_count = 图文型事件数
+   - video_count = 视频型事件数
+   - live_count = 直播型事件数
+   - audio_count = 音频摘要型事件数
+
+   图文型有一个补充规则：
+   - 如果事件没有命中视频/直播/音频关键词
+   - 但命中了“新闻 / 资讯 / F10 / 简况 / 评论 / 论股 / 文本”
+   - 则记为图文型
+
+   判定规则：
+   - 如果 audio_count > max(video_count, live_count, text_count)，判为“音频摘要型”
+   - 否则，如果 live_count > max(video_count, audio_count, text_count)，判为“直播型”
+   - 否则，如果 video_count > max(live_count, audio_count, text_count) 且 video_count >= 8，判为“视频型”
+   - 否则，统一判为“图文型”
+
+   confidence =
+   clamp(
+     0.60 + min(0.20, max(text_count, video_count, live_count, audio_count) / (text_count + video_count + live_count + audio_count) * 0.30),
+     floor=0.55,
+     ceiling=0.92
+   )
+
+16. 信息时效偏好
+   先计算：
+   - intraday_share = intraday_count / total_events
+   - periodic_score = fundamental_count + 0.5 * deep_like
+   - review_score = review_event_count + after_close_ratio * total_events
+
+   判定顺序严格如下：
+   - 如果 after_close_ratio >= 0.30 且 review_score >= max(periodic_score, 80)，判为“盘后复盘型”
+   - 否则，如果 fundamental_count >= 180 且 after_close_ratio >= 0.12，判为“周期策略型”
+   - 否则，如果 intraday_share >= 0.28 且 trading_hours_ratio >= 0.78，判为“实时型”
+   - 否则，判为“日内汇总型”
+
+   confidence = clamp(0.58 + max(intraday_share, after_close_ratio) * 0.24, floor=0.55, ceiling=0.92)
+
+
+六、如何理解 direct、proxy、insufficient
+
+1. direct
+   表示这类标签可以比较直接地从行为事实得到。
+   例如活跃等级、盘中关注度、热点参与倾向。
+
+2. proxy
+   表示没有账户真值或成交真值，只能用行为链路做弱代理。
+   例如仓位风格、换手风格、风险行为倾向。
+   使用时适合做分层和粗分类，不适合当成绝对真相。
+
+3. insufficient
+   表示脚本判断当前证据不够，为了避免误判，主动不给结论。
+   这通常比强行瞎猜更安全。
+
+
+七、使用建议
+
+1. 如果是做运营分群，建议优先使用 direct 标签，再结合 proxy 标签做补充。
+
+2. 如果是做训练数据或下游策略，建议把 data_status 一起使用，不要只看 label_value。
+
+3. 如果某个标签对业务非常关键，但 proxy 和 insufficient 太多，应该优先补埋点，而不是继续加复杂规则。
+
+4. summary 适合快速浏览用户轮廓；labels 适合做具体画像判断；evidence 适合做人工复核。

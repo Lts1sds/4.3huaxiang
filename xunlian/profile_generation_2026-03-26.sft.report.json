@@ -1,0 +1,133 @@
+{
+  "input_file": "D:\\huaxiang\\xunlian\\profile_generation_2026-03-26.jsonl",
+  "required_keys": [
+    "功能偏好画像",
+    "股票_板块_行业偏好",
+    "交易心理_操作风格",
+    "核心痛点与未满足需求",
+    "市场敏感度",
+    "价值贡献潜力",
+    "用户画像总结"
+  ],
+  "seed": 42,
+  "val_ratio": 0.05,
+  "counts": {
+    "total_records": 2611,
+    "usable_before_dedup": 2594,
+    "dropped_records": 17,
+    "deduped_records": 2486,
+    "train_records": 2362,
+    "val_records": 124,
+    "duplicate_prompt_groups": 108,
+    "duplicate_prompt_extra_records": 109
+  },
+  "parse_methods": {
+    "direct_json_load": 1577,
+    "raw_decode_trimmed_tail": 1017
+  },
+  "drop_reasons": {
+    "dropped_unusable_output": 17
+  },
+  "dropped_examples": [
+    {
+      "source_line": 51,
+      "reason": "unusable_output",
+      "detail": "Unable to recover JSON payload: line 1 column 1 (char 0)"
+    },
+    {
+      "source_line": 125,
+      "reason": "unusable_output",
+      "detail": "Unable to recover JSON payload: line 1 column 1 (char 0)"
+    },
+    {
+      "source_line": 155,
+      "reason": "unusable_output",
+      "detail": "Unable to recover JSON payload: line 1 column 1 (char 0)"
+    },
+    {
+      "source_line": 196,
+      "reason": "unusable_output",
+      "detail": "Unable to recover JSON payload: line 1 column 1 (char 0)"
+    },
+    {
+      "source_line": 277,
+      "reason": "unusable_output",
+      "detail": "Unable to recover JSON payload: line 1 column 1 (char 0)"
+    },
+    {
+      "source_line": 542,
+      "reason": "unusable_output",
+      "detail": "Unable to recover JSON payload: line 1 column 1 (char 0)"
+    },
+    {
+      "source_line": 595,
+      "reason": "unusable_output",
+      "detail": "Unable to recover JSON payload: line 1 column 1 (char 0)"
+    },
+    {
+      "source_line": 640,
+      "reason": "unusable_output",
+      "detail": "Unable to recover JSON payload: line 1 column 1 (char 0)"
+    },
+    {
+      "source_line": 883,
+      "reason": "unusable_output",
+      "detail": "Unable to recover JSON payload: line 1 column 1 (char 0)"
+    },
+    {
+      "source_line": 905,
+      "reason": "unusable_output",
+      "detail": "Unable to recover JSON payload: line 1 column 1 (char 0)"
+    },
+    {
+      "source_line": 999,
+      "reason": "unusable_output",
+      "detail": "Unable to recover JSON payload: line 1 column 1 (char 0)"
+    },
+    {
+      "source_line": 1190,
+      "reason": "unusable_output",
+      "detail": "Unable to recover JSON payload: line 1 column 1 (char 0)"
+    },
+    {
+      "source_line": 2031,
+      "reason": "unusable_output",
+      "detail": "Unable to recover JSON payload: line 1 column 1 (char 0)"
+    },
+    {
+      "source_line": 2383,
+      "reason": "unusable_output",
+      "detail": "Unable to recover JSON payload: line 1 column 1 (char 0)"
+    },
+    {
+      "source_line": 2490,
+      "reason": "unusable_output",
+      "detail": "Unable to recover JSON payload: line 1 column 1 (char 0)"
+    },
+    {
+      "source_line": 2510,
+      "reason": "unusable_output",
+      "detail": "Unable to recover JSON payload: line 1 column 1 (char 0)"
+    },
+    {
+      "source_line": 2596,
+      "reason": "unusable_output",
+      "detail": "Unable to recover JSON payload: line 1 column 1 (char 0)"
+    }
+  ],
+  "dedup_rule": "Prefer higher parse quality, then shorter assistant JSON, then earlier source line.",
+  "cleaning_rules": [
+    "Drop <think> reasoning blocks and keep only the final assistant answer.",
+    "Remove Markdown code fences around JSON if present.",
+    "Recover outputs with harmless trailing braces when possible.",
+    "Keep only records whose final answer is a valid JSON object with the required 7 keys.",
+    "Normalize assistant outputs into compact JSON strings.",
+    "Deduplicate by prompt before splitting train/val."
+  ],
+  "output_files": {
+    "messages_all": "D:\\huaxiang\\xunlian\\profile_generation_2026-03-26.sft.messages.jsonl",
+    "messages_train": "D:\\huaxiang\\xunlian\\profile_generation_2026-03-26.sft.train.messages.jsonl",
+    "messages_val": "D:\\huaxiang\\xunlian\\profile_generation_2026-03-26.sft.val.messages.jsonl",
+    "prompt_response_all": "D:\\huaxiang\\xunlian\\profile_generation_2026-03-26.sft.prompt_response.jsonl"
+  }
+}
